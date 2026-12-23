@@ -1,3 +1,4 @@
 Quran text: Tanzil Project, https://tanzil.net (Uthmani 1.1), CC BY 3.0. Openings and endings of verses only.
 QMH Old Madina font (madina.woff2): DigitalKhatt / quran-madina-html, SIL OFL 1.1.
 Noto Sans Arabic: The Noto Project Authors, SIL OFL 1.1.
+Logo and tile artwork (logo.svg, icon-*.png, tile-*.webp): made for this app with Higgsfield image generation, then redrawn or edited.

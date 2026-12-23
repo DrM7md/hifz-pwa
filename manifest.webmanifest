@@ -7,8 +7,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0a666c",
- "theme_color": "#0a666c",
+ "background_color": "#0a5a60",
+ "theme_color": "#0a5a60",
  "shortcuts": [
   {
    "name": "ورد اليوم",
@@ -57,6 +57,12 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  },
+  {
+   "src": "icon-mono.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "monochrome"
   }
  ]
 }

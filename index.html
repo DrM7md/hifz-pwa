@@ -1,146 +1,204 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>خطة حفظ القرآن</title>
 <meta name="description" content="خطة يومية لحفظ القرآن ومراجعته.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0a666c">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icon-apple.png">
+<meta name="theme-color" content="#0a5a60">
+<script>try{const t=localStorage.getItem('hifz-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <style>
-/* لوحة بلاط إزنيقي: فيروزي غالب، فيروزي باهت مساند، أحمر رماني للتنبيه */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d1f);--ink:light-dark(#0e2628,#e6f2f1);--soft:light-dark(#46605f,#a5bfbe);--tile:light-dark(#0a666c,#0a4a4f);--deep:light-dark(#074b50,#06363a);--pale:light-dark(#e2f1ef,#12302f);--card:light-dark(#fff,#0f2628);--line:light-dark(#bcd8d5,#28494a);--red:light-dark(#b11f3a,#ff8c9d);--btn:light-dark(#b11f3a,#c22c48)}
+/* لوحة بلاط إزنيقي: فيروزي غالب، وأبيض خزفي، وأحمر رماني للفعل والتنبيه */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5f3,#07181a);--card:light-dark(#fff,#0e2629);--sunk:light-dark(#e6f1ef,#153438);--line:light-dark(#d3e4e1,#1f4347);
+--ink:light-dark(#0c2527,#e8f3f1);--soft:light-dark(#4a6462,#9fbab8);
+--teal:light-dark(#0a666c,#58b9ba);--tile:light-dark(#0a666c,#1b777c);--hero:light-dark(#085258,#06282b);
+--red:light-dark(#b11f3a,#ff8fa0);--btn:light-dark(#b11f3a,#c42e4a);--rose:light-dark(#fbe9ec,#3a1c24);
+--shade:light-dark(0 1px 2px #0c252712,0 1px 2px #0006);--lift:light-dark(0 10px 30px -12px #0c252740,0 12px 32px -10px #000b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans Arabic",Tahoma,Arial,sans-serif;overflow-x:clip}
 @font-face{font-family:"Noto Sans Arabic";font-weight:400;src:url(noto-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Noto Sans Arabic";font-weight:700;src:url(noto-700.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Noto Sans Arabic";font-weight:400;src:url(noto-latin-400.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E}
 @font-face{font-family:"Noto Sans Arabic";font-weight:700;src:url(noto-latin-700.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E}
 @font-face{font-family:Madina;src:url(madina.woff2) format("woff2");font-display:swap}
-.q small{font:15px "Noto Sans Arabic",Tahoma,sans-serif;color:var(--soft)}
-.q{font-family:Madina,"Amiri Quran",serif;font-size:25px;line-height:2;word-spacing:.22em;color:var(--ink)!important}
-h1,h2,h3{font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(25px,3.4vw,34px);margin-bottom:18px}p{margin:0}
-body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.band{padding:clamp(28px,4vw,60px) max(16px,calc((100vw - 1160px)/2),4vw)}.pale{background:var(--pale)}
-button,select{font:inherit;min-height:44px;border-radius:8px}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}a{color:inherit;text-underline-offset:4px}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Arabic",Tahoma,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-weight:700;line-height:1.4;margin:0;text-wrap:balance}h2{font-size:21px}h3{font-size:18px}p,dl,dd,ul,ol{margin:0}
+button,select{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;transition:background .15s,transform .1s}button:active{transform:scale(.98)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+select{appearance:none;width:100%;padding:6px 14px;padding-inline-end:40px;font-size:16px;text-overflow:ellipsis;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23719290' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") left 12px center/20px no-repeat}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 [hidden]{display:none!important}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.q{font-family:Madina,"Amiri Quran",serif;font-size:25px;line-height:1.95;word-spacing:.2em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
 
-<style>
-#top{background:var(--tile);color:#fff;min-height:calc(100vh - 64px)}#top>*{max-width:720px;margin-inline:auto}
-#top h1{font-size:clamp(25px,4vw,36px)}#sum{margin-top:2px}#tot{height:8px;border-radius:4px;background:var(--deep);overflow:hidden;margin-top:8px}#tot i{display:block;height:100%;background:#fff}
-#strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-block:16px!important;text-align:center;font-size:13px}#strip b{display:grid;place-items:center;width:38px;max-width:100%;height:38px;margin:4px auto 0;border-radius:50%;border:2px solid #7fc0c1;font-size:16px}#strip .ok b{background:#fff;border-color:#fff;color:#0a666c}#strip .no b{border-style:dashed}#strip .now{font-weight:700}#strip .now b{outline:3px solid #fff;outline-offset:2px}
-.teal{background:var(--tile);color:#fff}.teal #map{max-width:640px}
-#mus a{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:12px;text-decoration:none;font-weight:500}
-#day{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,2.6vw,28px)}
-#day .d{color:var(--soft);font-size:15px}#main{font-size:clamp(24px,3.2vw,32px);margin:4px 0 2px}
-#pages{font-weight:500}#day ul{list-style:none;margin:16px 0;padding:0;border-top:1px solid var(--line)}
-#day label{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-#day input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--tile)}#day b{display:block;font-weight:700}#day label span span{color:var(--soft);font-size:15px}
-#acts{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--card);padding-block:12px}#acts button{padding:8px 20px;border:1px solid var(--line);background:none;color:inherit}
-#acts #done{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;flex:1 1 200px}#acts button:disabled{opacity:.55;cursor:wait}
-.edge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:baseline;margin:12px 0 0;background:var(--pale);border-radius:10px;padding:8px 16px}.edge dt{color:var(--soft);font-size:15px}.edge dd{margin:0}.edge .q{font-size:28px}
-#day label span .q,#week .q{font-size:22px;line-height:1.9;display:block}
-#pace{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center;text-align:center;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:6px}#pace button{border:0;background:var(--pale);color:inherit;font-size:24px;line-height:1}#pace button:disabled{opacity:.35;cursor:default}#pace small{display:block;color:var(--soft);font-size:14px;line-height:1.5}
-#sync{font-size:14px;color:var(--soft);margin-top:12px}
-#map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px}
-#map div{text-align:center;font-size:14px;line-height:1.3}#map i{display:block;width:min(100%,58px);aspect-ratio:1;margin:0 auto 3px;background:linear-gradient(to top,#fff var(--p),var(--c) var(--p));clip-path:var(--star)}
-#map .now{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-#key{margin-top:14px;font-size:15px}
+/* الترويسة: لوح بلاط يتلاشى في الفيروزي */
+.hero{position:relative;isolation:isolate;background:var(--hero);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 26px;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1}
+.hero::before{background:url(tile-light.webp) center top/400px auto}
+.hero::after{background:linear-gradient(#08525899,#085258e0 62%,#085258)}
+.hero>*{max-width:1048px;margin-inline:auto}.page{max-width:1080px;margin-inline:auto}@media(max-width:370px){#strip,#cal span{font-size:11px!important}}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:54px;height:54px;border-radius:15px;box-shadow:0 0 0 1px #ffffff40,0 6px 16px -6px #0008}
+.brand h1{font-size:clamp(22px,5.6vw,30px)}.brand p{font-size:15px;color:#d9eeec}
+.brand .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff40}.brand .ic svg{width:27px;height:27px}
+.page{padding:18px 16px 8px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shade)}
+.card>h2{display:flex;align-items:center;gap:10px;margin-bottom:14px}.card>h2 svg{color:var(--teal)}
+.hint{color:var(--soft);font-size:15px}
+
+/* اليوم */
+#tot{height:8px;border-radius:9px;background:#ffffff2e;overflow:hidden;margin-block:16px 18px}#tot i{display:block;height:100%;min-width:0;border-radius:9px;background:#fff;transition:width .5s}
+#strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;color:#d9eeec}
+#strip b{display:grid;place-items:center;width:38px;max-width:100%;aspect-ratio:1;margin:5px auto 0;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffffff59;font-size:15px;color:#fff}
+#strip svg{width:20px;height:20px;stroke-width:2.8}#strip .ok b{background:#fff;color:#0a666c;box-shadow:none}#strip .no b{box-shadow:none;border:1.5px dashed #ffb3bf}
+#strip .now{font-weight:700;color:#fff}#strip .now b{outline:2.5px solid #fff;outline-offset:2.5px}
+#top{padding-bottom:58px}#today{margin-top:-36px;position:relative;padding-top:0}
+#date{color:var(--soft);font-size:15px}#main{font-size:clamp(24px,6.4vw,32px);margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{display:inline-flex;align-items:center;gap:6px;border-radius:9px;background:var(--sunk);padding:3px 10px;font-size:14px;line-height:1.75}.chip svg{width:16px;height:16px;color:var(--teal)}
+.chip.k{font-weight:700;background:var(--tile);color:#fff}.chip.k svg{color:inherit}.chip.k.n{background:var(--btn)}.chip.k.v{background:var(--rose);color:var(--red)}
+.edge{display:grid;gap:0;margin-top:14px;background:var(--sunk);border-radius:14px;padding:10px 16px}.edge dt{color:var(--soft);font-size:14px}.edge dd{font-size:28px;line-height:1.9}.edge dd+dt{border-top:1px solid var(--line);padding-top:9px;margin-top:5px}
+#pace{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;text-align:center;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:6px}
+#pace button{border:0;background:var(--sunk);color:var(--teal);padding:0;min-height:48px;border-radius:10px}#pace small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
+.link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1px solid var(--line);border-radius:12px;margin-top:12px;text-decoration:none;font-weight:700;color:var(--teal)}
+#tasks{list-style:none;padding:0;margin:-8px 0 -10px}#tasks li+li{border-top:1px solid var(--line)}
+#tasks label{display:grid;grid-template-columns:42px minmax(0,1fr) 28px;gap:13px;padding:14px 0;cursor:pointer}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--teal)}
+#tasks b{display:block;line-height:1.5}#tasks .s{display:block;color:var(--soft);font-size:15px}#tasks .q{display:block;font-size:22px;line-height:1.9;color:var(--ink)}
+.q small{font:14px "Noto Sans Arabic",Tahoma,sans-serif;color:var(--soft);word-spacing:0}
+#tasks input{appearance:none;width:28px;height:28px;margin:7px 0 0;border:2px solid light-dark(#8fb0ad,#4f787a);border-radius:9px;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+#tasks input::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg);opacity:0}#tasks input:checked{background:var(--tile);border-color:var(--tile)}#tasks input:checked::after{opacity:1}
+#tasks label:has(:checked) b{color:var(--soft)}#tasks label:has(:disabled){cursor:default}
+#acts{position:sticky;z-index:3;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--lift)}
+#acts button{min-height:50px}#acts #done{flex:1;background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;font-size:17px}#acts #more{flex:1;font-weight:700;color:var(--teal)}
+#sync{display:flex;gap:7px;align-items:center;justify-content:center;font-size:14px;color:var(--soft)}
+@media(min-width:900px){#today{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#today>#acts,#today>#sync{grid-column:1/-1}#today:has(#tasks:empty){grid-template-columns:minmax(0,1fr)}}
+
+/* الجدول */
+#nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}#nav button{padding:0}#nav #month{text-align:center;padding-inline:40px}
+#week{display:grid;gap:10px}#week>div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shade)}
+.dt{align-self:start;text-align:center;border-radius:13px;background:var(--sunk);padding:7px 2px 8px;font-size:12.5px;line-height:1.45;color:var(--soft)}.dt b{display:block;font-size:22px;line-height:1.25;color:var(--ink)}
+#week .rev .dt{background:var(--rose)}#week .rev .dt b{color:var(--red)}#week .t{font-weight:700;font-size:17px;display:block;margin-bottom:6px;line-height:1.55}#week .q{display:block;font-size:22px;line-height:1.85}
+#week .far{display:flex;gap:7px;color:var(--soft);font-size:14px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}#week .far svg{width:17px;height:17px;margin-top:3px}
+@media(min-width:900px){#week{grid-template-columns:repeat(2,minmax(0,1fr))}#nav{max-width:460px}}
+
+/* المتابعة */
+#nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#nums div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:var(--shade)}#nums svg{color:var(--teal)}#nums b{display:block;font-size:24px;line-height:1.35}#nums span{display:block;color:var(--soft);font-size:13px;line-height:1.5}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}#cal span{font-size:12px;color:var(--soft)}
+#cal div{height:42px;display:grid;place-items:center;border-radius:11px;background:var(--sunk);font-size:15px}#cal .ok{background:var(--tile);color:#fff;font-weight:700}#cal .no{background:none;border:1.5px dashed var(--red);color:var(--red)}#cal .fut{background:none;color:var(--soft);opacity:.65}#cal .now{outline:2.5px solid var(--red);outline-offset:2px;opacity:1}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14px;color:var(--soft)}.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:16px;height:16px;border-radius:5px}
+.teal{position:relative;isolation:isolate;overflow:hidden;background:var(--hero);border-color:transparent;color:#fff}.teal::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#085258d9,#085258f2),url(tile-light.webp) center/400px auto}
+.teal>h2 svg{color:#fff}.teal .key{color:#d9eeec}.teal .key i{clip-path:var(--star);border-radius:0;width:19px;height:19px}
+#map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 6px}#map div{text-align:center;font-size:14px;line-height:1.3;color:#d9eeec}
+#map i{display:block;width:min(100%,52px);aspect-ratio:1;margin:0 auto 4px;background:linear-gradient(to top,#fff var(--p),var(--c) var(--p));clip-path:var(--star)}
+#map .now{font-weight:700;color:#fff}#map .now span{background:var(--btn);border-radius:7px;padding:1px 8px}
+#end{font-size:17px;margin-bottom:18px}#end b{color:var(--red)}#road{display:grid;gap:20px}.ph h3{margin-bottom:8px}.bar{height:14px;background:var(--sunk);border-radius:9px;overflow:hidden;position:relative;margin-bottom:8px}.bar i{position:absolute;inset-block:0;background:var(--tile);border-radius:9px}.ph:last-child .bar i{background:var(--btn)}.ph p{color:var(--soft);font-size:15px}.ph strong{color:var(--ink)}
+#miles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}#miles div{border-radius:12px;background:var(--sunk);padding:8px 12px;line-height:1.5}#miles b{display:block}#miles span{display:flex;align-items:center;gap:5px;color:var(--soft);font-size:14px}#miles svg{width:16px;height:16px;stroke-width:2.8}#miles .ok span{color:var(--teal);font-weight:700}
+@media(min-width:900px){#prog{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#nums,#prog .wide{grid-column:1/-1}}
+
+/* الطريقة */
+#how .card ol,#how .card ul{padding:0;list-style:none;display:grid;gap:13px;counter-reset:n}#how li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px}
+#how ol li::before{counter-increment:n;content:counter(n);width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--sunk);color:var(--teal);font-weight:700;font-size:15px}#how ul li::before{content:"";width:9px;height:9px;margin:10px auto 0;background:var(--red);transform:rotate(45deg);border-radius:2px}
+#how h2+.hint{margin:-10px 0 14px;padding-inline-start:32px}
+@media(min-width:900px){#how{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+
+/* الإعدادات والبداية */
+.f{display:grid;gap:16px}.f label{display:grid;gap:6px;font-weight:700;font-size:15px}.f label small{font-weight:400;font-size:14px;color:var(--soft)}
+#theme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--sunk);border-radius:14px;padding:4px}#theme button{border:0;background:none;padding:6px;border-radius:11px;font-size:15px;color:var(--soft)}#theme [aria-pressed=true]{background:light-dark(#fff,#24545a);color:var(--teal);font-weight:700;box-shadow:0 1px 4px #0003}
+#perbox summary{cursor:pointer;font-weight:700;font-size:21px;line-height:1.4;display:flex;align-items:center;gap:10px;list-style:none}#perbox summary::-webkit-details-marker{display:none}#perbox summary svg{color:var(--teal)}#perbox summary svg:last-child{margin-inline-start:auto;transition:transform .2s;color:var(--soft)}#perbox[open] summary svg:last-child{transform:rotate(180deg)}
+#perbox p{margin-block:10px 14px}#per{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 24px}#per label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px;align-items:center}
+#bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}#bk button{font-weight:700}#bk svg{color:var(--teal)}#bk span{grid-column:1/-1;color:var(--teal);font-size:15px}#bk span:empty{display:none}
+#src{text-align:center;font-size:14px;color:var(--soft);padding:4px 12px 10px}
+@media(min-width:900px){#opts{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#opts .wide,#src{grid-column:1/-1}.wide .f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#start{display:none;min-height:100vh;min-height:100dvh}.fresh #start{display:block}.fresh [data-v],.fresh nav{display:none}.fresh{padding-bottom:0}
+#start .hero{text-align:center;padding-block:calc(44px + env(safe-area-inset-top,0px)) 78px}#start .hero img{width:104px;height:104px;border-radius:29px;box-shadow:0 0 0 1px #ffffff40,0 18px 36px -12px #000a}#start h1{font-size:29px;margin-top:16px}#start .hero p{color:#d9eeec;max-width:34ch}
+#start .card{max-width:540px;margin:-46px auto 28px;width:calc(100% - 32px);position:relative;box-shadow:var(--lift)}#g-go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;font-size:17px;min-height:52px}#g-msg:empty{display:none}
+
+nav{position:fixed;inset:auto 0 0;z-index:5;background:light-dark(#fffffff2,#0b2023f2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;margin:auto}nav a{display:grid;justify-items:center;align-content:center;height:68px;gap:1px;font-size:12.5px;text-decoration:none;color:var(--soft)}
+nav a span{display:grid;place-items:center;width:52px;height:30px;border-radius:15px;transition:background .2s}nav a[aria-current]{color:var(--teal);font-weight:700}nav a[aria-current] span{background:light-dark(#d3e9e6,#1a4246)}nav a:focus-visible{outline-offset:-4px}
 </style>
+<style id="dk">
+/* لوح الليل */
+.hero::before{background-image:url(tile-dark.webp)}.hero::after{background:linear-gradient(#06282b80,#06282bd0 62%,#06282b)}.teal::before{background:linear-gradient(#0b2f33cc,#0b2f33ee),url(tile-dark.webp) center/400px auto}
+</style><script>{const t=document.documentElement.dataset.theme;document.getElementById('dk').media=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'all':'not all'}</script></head><body>
+<svg hidden><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13.5c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V4M19 20V10"/></symbol>
+<symbol id="i-guide" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.800 10.600c.8.7 1.300 1.500 1.300 2.400h5c0-.9.500-1.700 1.300-2.400A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7.500h8M17 7.500h3M4 16.500h3M12 16.500h8"/><circle cx="14.500" cy="7.500" r="2.500"/><circle cx="9.500" cy="16.500" r="2.500"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900L4 8.500M4 4v4.500h4.500"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><path d="M14 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V8zM14 3v5h5M12 11.500v5M9.500 14h5"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-near" viewBox="0 0 24 24"><path d="M12 3.500 3.500 8 12 12.500 20.500 8zM3.500 12 12 16.500 20.500 12M3.500 16 12 20.500 20.500 16"/></symbol>
+<symbol id="i-far" viewBox="0 0 24 24"><path d="M17 3.500 20.500 7 17 10.500M20.500 7H8a4.500 4.500 0 0 0-4.500 4.500M7 20.500 3.500 17 7 13.500M3.500 17H16a4.500 4.500 0 0 0 4.500-4.500"/></symbol>
+<symbol id="i-pray" viewBox="0 0 24 24"><path d="M4 20.500v-8C4 8 8 6.500 12 3c4 3.500 8 5 8 9.500v8M2.500 20.500h19M9 20.500V16a3 3 0 0 1 6 0v4.500"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.5 3.500 6 5.500 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500.3 1.500 1 2.300 2 2.500C10 9 10 6 12 3z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.500 21V4M5.500 5c5-3 8 3 13 0v9c-5 3-8-3-13 0"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.500 14.800 5.300H18.700V9.200L21.500 12l-2.800 2.800v3.900h-3.900L12 21.500l-2.800-2.800H5.300v-3.900L2.500 12l2.800-2.800V5.300h3.900z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.500 6v5.500c0 4.500 3 7.800 7.500 9.500 4.500-1.700 7.500-5 7.500-9.500V6zM9 12l2.200 2.200L15 10.500"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M10 4.500H7A2.500 2.500 0 0 0 4.500 7v10A2.500 2.500 0 0 0 7 19.500h10a2.500 2.500 0 0 0 2.500-2.500v-3M14.500 4.500h5v5M19.500 4.500 11 13"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></symbol><symbol id="i-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 19.500h15"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.500v-11M7.500 9 12 4.500 16.500 9M4.500 19.500h15"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M15.500 5 20 9.500 15.500 14M20 9.500H9.500a5 5 0 0 0 0 10H12"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+</defs></svg>
 <main>
-<style>
-#start{display:none;background:var(--tile);color:#fff;min-height:100vh}.fresh #start{display:block}.fresh [data-v],.fresh nav{display:none}.fresh{padding-bottom:0}
-#start>*{max-width:560px;margin-inline:auto}#start h1{margin-bottom:6px}#start form{display:grid;gap:18px;background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(18px,2.6vw,28px);margin-top:20px}
-#start label{display:grid;gap:6px;font-weight:700}#start small{font-weight:400;font-size:15px;color:var(--soft)}#start select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;font-size:16px}
-#start button{padding:8px 20px;border:1px solid var(--line);background:none;color:inherit}#start #g-go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
-</style>
-<section class="band" id="start"><h1>خطة حفظ القرآن</h1><p>أدخل بياناتك لنرتب لك وردًا يوميًا. يمكنك تعديلها لاحقًا من الإعدادات.</p>
-<form id="g-form">
-<label>ما السور التي تتقنها الآن؟<small>من سورة الناس إلى السورة التي تختارها. إن كنت تبدأ من الصفر فاتركها كما هي.</small><select id="g-m"></select></label>
-<label>هل حفظت بعدها سورًا ونسيتها؟<small>اختر آخر سورة وصلت إليها، لتسترجعها قبل الحفظ الجديد.</small><select id="g-o"></select></label>
+<section id="start"><div class="hero"><img src="logo.svg" alt=""><h1>خطة حفظ القرآن</h1><p>أدخل بياناتك لنرتب لك وردًا يوميًا. يمكنك تعديلها لاحقًا من الإعدادات.</p></div>
+<form id="g-form" class="card f">
+<label for="g-m">ما السور التي تتقنها الآن؟<small>من سورة الناس إلى السورة التي تختارها. إن كنت تبدأ من الصفر فاتركها كما هي.</small><select id="g-m"></select></label>
+<label for="g-o">هل حفظت بعدها سورًا ونسيتها؟<small>اختر آخر سورة وصلت إليها، لتسترجعها قبل الحفظ الجديد.</small><select id="g-o"></select></label>
 <label id="g-rl">الاسترجاع في اليوم<select id="g-r"></select></label>
 <label>الحفظ الجديد في اليوم<select id="g-n"></select></label>
-<button id="g-go">ابدأ الخطة</button><button type="button" id="g-load">لدي نسخة احتياطية</button><span id="g-msg" role="status"></span>
+<button id="g-go">ابدأ الخطة</button><button type="button" id="g-load"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>لدي نسخة احتياطية</button><span id="g-msg" class="hint" role="status"></span>
 </form></section>
-<div data-v="today"><section class="band" id="top">
-<header><h1>خطة حفظ القرآن</h1><p id="sum"></p><div id="tot"><i></i></div></header>
-<div id="strip" aria-label="متابعة هذا الأسبوع"></div>
-<div id="day"><div class="d" id="date"></div><h2 id="main"></h2><p id="pages"></p><div id="pace" role="group" aria-label="مقدار الورد" hidden><button id="p-dn" aria-label="أنقص المقدار">−</button><span aria-live="polite"><b id="p-v"></b><small id="p-s"></small></span><button id="p-up" aria-label="زد المقدار">+</button></div><div id="edge"></div><p id="mus"></p><ul id="tasks"></ul>
-<div id="acts"><button id="done" disabled>أتممت ورد اليوم</button><button id="more" hidden>ابدأ الورد التالي الآن</button><button id="undo" hidden>تراجع</button></div><p id="sync" role="status">جارٍ تحميل تقدمك…</p></div>
-</section></div>
-<div data-v="days" hidden><style>
-#nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}#nav button,#nav select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 16px;font-size:16px}
-#week{display:grid}#week>div{display:grid;grid-template-columns:9.5rem minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
-#week b{font-weight:700}#week span{color:var(--soft)}#week .rev b{color:var(--red)}
-@media(max-width:680px){#week>div{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band pale"><h2>جدول الأيام القادمة</h2>
-<div id="nav"><button id="prev">الأسبوع السابق</button><button id="next">الأسبوع التالي</button><select id="month" aria-label="انتقل إلى شهر"></select></div>
-<div id="week"></div></section></div>
-<div data-v="progress" hidden><style>
-#nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}#nums b{display:block;font-size:clamp(24px,5vw,38px);line-height:1.3}#nums span{color:var(--soft);font-size:15px}
-#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px;text-align:center}#cal span{font-size:13px;color:var(--soft)}
-#cal div{height:44px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font-size:16px}#cal .ok{background:var(--tile);border-color:var(--tile);color:#fff;font-weight:700}#cal .no{border:2px dashed var(--red)}#cal .now{outline:3px solid var(--red);outline-offset:1px}#cal .fut{opacity:.45}
-.cap{margin-top:12px;color:var(--soft);font-size:15px}
-</style><section class="band"><h2>متابعتك</h2><div id="nums"></div><div id="cal"></div><p class="cap">المعبّأ يوم أتممته، والمتقطّع يوم فاتك، والمحاط بالأحمر اليوم.</p></section>
-<section class="band teal"><h2>الأجزاء الثلاثون</h2><div id="map"></div><p id="key">امتلاء النجمة بالأبيض يعني أن الجزء محفوظ. الفاتح ينتظر الاسترجاع، والداكن حفظ جديد، وما تحته خط هو جزؤك الحالي.</p></section>
-<style>
-#road{display:grid;gap:22px}.ph{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:6px 28px;align-items:center}
-.ph h3{font-size:22px}.ph .bar{height:34px;background:var(--pale);border-radius:6px;overflow:hidden;position:relative}.ph .bar i{position:absolute;inset-block:0;background:var(--tile);border-radius:6px}
-.ph p{grid-column:2;color:var(--soft)}.ph strong{color:var(--ink)}
-#end{font-size:clamp(19px,2.4vw,23px);margin-bottom:22px;max-width:60ch}#end b{color:var(--red)}
-@media(max-width:680px){.ph{grid-template-columns:minmax(0,1fr)}.ph p{grid-column:1}}
-</style>
-<section class="band"><h2>الطريق إلى الختم</h2><p id="end"></p><div id="road"></div></section><style>
-#miles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 24px}#miles div{border-top:1px solid var(--line);padding:9px 0;line-height:1.4}#miles b{display:block}#miles span{color:var(--soft);font-size:15px}
-</style>
-<section class="band pale"><h2>متى تُتم كل سورة</h2><div id="miles"></div></section></div>
-<div data-v="method" hidden><style>
-#how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,64px)}#how h3{font-size:21px;margin-bottom:10px}#how ol,#how ul{margin:0;padding-inline-start:1.3em}#how li{margin-bottom:9px;padding-inline-start:4px}#how li::marker{color:var(--red);font-weight:700}
-@media(max-width:680px){#how{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band"><h2>كيف تحفظ الصفحة وتثبّتها</h2><div id="how">
-<div><h3>الصفحة الجديدة، 30 إلى 40 دقيقة</h3><ol><li>استمع إليها من قارئ متقن مرتين، ثم اقرأها نظرًا 5 مرات.</li><li>احفظ آية آية، واربط كل آية بما قبلها.</li><li>سمّع الصفحة كاملة غيبًا 3 مرات بلا خطأ.</li><li>صلِّ بها في اليوم نفسه، وسمّعها صباح الغد قبل أي جديد.</li></ol></div>
-<div><h3>الصفحة المنسية، نحو 10 دقائق</h3><ol><li>جرّب تسميعها غيبًا أولًا، لتعرف ما بقي منها.</li><li>اقرأها نظرًا 3 مرات، وركّز على مواضع التعثر.</li><li>سمّعها مرتين بلا خطأ. إن لم تستقم فعاملها كصفحة جديدة.</li></ol></div>
-<div><h3>ما يحمي حفظك</h3><ul><li>مصحف واحد بطبعة واحدة لا تغيّرها.</li><li>شيخ أو زميل يسمّع لك مرتين في الأسبوع على الأقل.</li><li>وقت ثابت، وأفضله بعد الفجر.</li><li>دفتر للأخطاء والمتشابهات، تراجعه يوم الجمعة.</li></ul></div>
-<div><h3>إذا ضاق يومك</h3><ul><li>اترك الجديد ولا تترك المراجعة.</li><li>إن فاتك يوم فلا تضاعف الورد. لا تضغط زر الإتمام، وستنزاح المواعيد وحدها.</li><li>إن كثرت أخطاؤك في القريب، فأوقف الجديد 3 أيام وراجع فقط.</li></ul></div>
-</div></section></div>
-<div data-v="options" hidden><style>
-#set{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 28px;align-items:end}#set label{display:grid;gap:6px;font-weight:500}#set select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;font-size:16px}#bk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}#bk button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 18px}#src{margin-top:8px;color:var(--soft)}#perbox{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:6px 16px}#perbox summary{cursor:pointer;font-weight:700;padding:8px 0}#perbox p{color:var(--soft)}#per{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 28px;margin:12px 0}#per label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;align-items:center}#per select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;font-size:16px}
-#note{margin-top:18px;color:var(--soft);max-width:70ch}
-</style>
-<section class="band"><h2>عدّل الخطة على وقتك</h2><div id="set">
-<label>أتقنتُ من الناس إلى سورة<select id="s-m"></select></label>
-<label>وصل حفظي القديم إلى سورة<select id="s-o"></select></label>
-<label>الاسترجاع في اليوم<select id="s-r"><option value="1">صفحة واحدة</option><option value="2">صفحتان</option><option value="3">3 صفحات</option><option value="4">4 صفحات</option></select></label>
-<label>الحفظ الجديد في اليوم<select id="s-n"><option value="0.5">نصف صفحة</option><option value="1">صفحة واحدة</option><option value="1.5">صفحة ونصف</option><option value="2">صفحتان</option></select></label>
-<label>مراجعة البعيد في اليوم<select id="s-v"></select></label>
-</div><details id="perbox"><summary>مقدار خاص لكل سورة</summary><p>زد المقدار في السور السهلة وأنقصه في الصعبة. ما لم تحدده يبقى على المقدار المعتاد.</p><div id="per"></div></details><p id="note">الاسترجاع 6 أيام والجمعة للتسميع. الحفظ الجديد من الأحد إلى الخميس، والجمعة والسبت للمراجعة. تغيير السورة المتقنة ينقل موضعك في الخطة إليها. الدقائق المذكورة تقديرية. مراجعة البعيد التلقائية نصف جزء، ثم جزء إذا بلغ محفوظك 160 صفحة.</p><div id="bk"><button id="b-save">احفظ نسخة احتياطية</button><button id="b-load">استعد نسخة</button><input id="b-file" type="file" accept=".json,application/json" hidden><span id="b-msg" role="status"></span></div><p>تقدمك محفوظ على هذا الجهاز وحده. احفظ نسخة كل فترة، لأن مسح بيانات المتصفح يحذفه.</p><p id="src">أوائل الآيات وأواخرها من نص <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> بالرسم العثماني، إصدار 1.1.</p></section></div>
+<div data-v="today"><header class="hero" id="top"><div class="brand"><img src="logo.svg" alt=""><div><h1>خطة حفظ القرآن</h1><p id="sum"></p></div></div><div id="tot"><i></i></div><div id="strip" aria-label="متابعة هذا الأسبوع"></div></header>
+<div class="page" id="today"><section class="card"><div id="date"></div><h2 id="main" style="display:block"></h2><div id="pages" class="chips"></div><div id="edge"></div>
+<div id="pace" role="group" aria-label="مقدار الورد" hidden><button id="p-dn" aria-label="أنقص المقدار"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><span aria-live="polite"><b id="p-v"></b><small id="p-s"></small></span><button id="p-up" aria-label="زد المقدار"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div><div id="mus"></div></section>
+<section class="card" id="todo"><ul id="tasks"></ul></section>
+<div id="acts"><button id="done" disabled><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>أتممت ورد اليوم</button><button id="more" hidden>ابدأ الورد التالي الآن</button><button id="undo" hidden><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg>تراجع</button></div>
+<p id="sync" role="status">جارٍ تحميل تقدمك…</p></div></div>
+<div data-v="days" hidden><header class="hero"><div class="brand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><div><h1>جدول الأيام القادمة</h1><p>يُحسب من جديد كلما سجّلت وردًا</p></div></div></header>
+<div class="page"><div id="nav"><button id="prev" aria-label="الأسبوع السابق"><svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button><select id="month" aria-label="انتقل إلى شهر"></select><button id="next" aria-label="الأسبوع التالي"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg></button></div><div id="week"></div></div></div>
+<div data-v="progress" hidden><header class="hero"><div class="brand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><div><h1>متابعتك</h1><p id="sum2"></p></div></div></header>
+<div class="page" id="prog"><div id="nums"></div>
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>آخر خمسة أسابيع</h2><div id="cal"></div><p class="key"><span><i style="background:var(--tile)"></i>أتممته</span><span><i style="border:1.5px dashed var(--red)"></i>فاتك</span><span><i style="border:2.500px solid var(--red)"></i>اليوم</span></p></section>
+<section class="card teal"><h2><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>الأجزاء الثلاثون</h2><div id="map"></div><p class="key"><span><i style="background:#fff"></i>محفوظ</span><span><i style="background:#5fb0b1"></i>ينتظر الاسترجاع</span><span><i style="background:#ffffff38"></i>حفظ جديد</span></p></section>
+<section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>الطريق إلى الختم</h2><p id="end"></p><div id="road"></div></section>
+<section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>متى تُتم كل سورة</h2><div id="miles"></div></section></div></div>
+<div data-v="method" hidden><header class="hero"><div class="brand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-guide"/></svg></span><div><h1>طريقة الحفظ</h1><p>كيف تحفظ الصفحة وتثبّتها</p></div></div></header>
+<div class="page" id="how">
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-new"/></svg>الصفحة الجديدة</h2><p class="hint">30 إلى 40 دقيقة</p><ol><li>استمع إليها من قارئ متقن مرتين، ثم اقرأها نظرًا 5 مرات.</li><li>احفظ آية آية، واربط كل آية بما قبلها.</li><li>سمّع الصفحة كاملة غيبًا 3 مرات بلا خطأ.</li><li>صلِّ بها في اليوم نفسه، وسمّعها صباح الغد قبل أي جديد.</li></ol></section>
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>الصفحة المنسية</h2><p class="hint">نحو 10 دقائق</p><ol><li>جرّب تسميعها غيبًا أولًا، لتعرف ما بقي منها.</li><li>اقرأها نظرًا 3 مرات، وركّز على مواضع التعثر.</li><li>سمّعها مرتين بلا خطأ. إن لم تستقم فعاملها كصفحة جديدة.</li></ol></section>
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>ما يحمي حفظك</h2><ul><li>مصحف واحد بطبعة واحدة لا تغيّرها.</li><li>شيخ أو زميل يسمّع لك مرتين في الأسبوع على الأقل.</li><li>وقت ثابت، وأفضله بعد الفجر.</li><li>دفتر للأخطاء والمتشابهات، تراجعه يوم الجمعة.</li></ul></section>
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>إذا ضاق يومك</h2><ul><li>اترك الجديد ولا تترك المراجعة.</li><li>إن فاتك يوم فلا تضاعف الورد. لا تضغط زر الإتمام، وستنزاح المواعيد وحدها.</li><li>إن كثرت أخطاؤك في القريب، فأوقف الجديد 3 أيام وراجع فقط.</li></ul></section></div></div>
+<div data-v="options" hidden><header class="hero"><div class="brand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-set"/></svg></span><div><h1>الإعدادات</h1><p>عدّل الخطة على وقتك</p></div></div></header>
+<div class="page" id="opts">
+<section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>المظهر</h2><div id="theme" role="group" aria-label="المظهر"><button data-t=""><svg class="i" aria-hidden="true"><use href="#i-auto"/></svg>تلقائي</button><button data-t="light"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>فاتح</button><button data-t="dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>داكن</button></div></section>
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>محفوظك</h2><div class="f">
+<label>أتقنتُ من الناس إلى سورة<small>تغييرها ينقل موضعك في الخطة إليها.</small><select id="s-m"></select></label>
+<label>وصل حفظي القديم إلى سورة<select id="s-o"></select></label></div></section>
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>المقدار اليومي</h2><div class="f">
+<label>الاسترجاع<small>6 أيام في الأسبوع، والجمعة للتسميع.</small><select id="s-r"><option value="1">صفحة واحدة</option><option value="2">صفحتان</option><option value="3">3 صفحات</option><option value="4">4 صفحات</option></select></label>
+<label>الحفظ الجديد<small>من الأحد إلى الخميس، والجمعة والسبت للمراجعة.</small><select id="s-n"><option value="0.5">نصف صفحة</option><option value="1">صفحة واحدة</option><option value="1.5">صفحة ونصف</option><option value="2">صفحتان</option></select></label>
+<label>مراجعة البعيد<small>التلقائي نصف جزء، ثم جزء إذا بلغ محفوظك 160 صفحة.</small><select id="s-v"></select></label></div></section>
+<details id="perbox" class="card wide"><summary><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>مقدار خاص لكل سورة<svg class="i" aria-hidden="true"><use href="#i-d"/></svg></summary><p class="hint">زد المقدار في السور السهلة وأنقصه في الصعبة. ما لم تحدده يبقى على المقدار المعتاد.</p><div id="per"></div></details>
+<section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>نسختك الاحتياطية</h2><p class="hint">تقدمك محفوظ على هذا الجهاز وحده. احفظ نسخة كل فترة، لأن مسح بيانات المتصفح يحذفه.</p><div id="bk"><button id="b-save"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>احفظ نسخة</button><button id="b-load"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>استعد نسخة</button><input id="b-file" type="file" accept=".json,application/json" hidden><span id="b-msg" role="status"></span></div></section>
+<p id="src">الدقائق المذكورة في التطبيق تقديرية. أوائل الآيات وأواخرها من نص <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> بالرسم العثماني، إصدار 1.1.</p></div></div>
 </main>
-<style>
-nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px;margin:auto}
-nav a{display:grid;justify-items:center;align-content:center;height:64px;gap:2px;font-size:13px;text-decoration:none;color:var(--soft)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav a[aria-current]{color:var(--red);font-weight:700}nav a:focus-visible{outline-offset:-4px}
-</style><nav aria-label="التنقل"><div><a href="#today" data-n="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg>اليوم</a><a href="#days" data-n="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>الجدول</a><a href="#progress" data-n="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20v-10"/></svg>المتابعة</a><a href="#method" data-n="method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>الطريقة</a><a href="#options" data-n="options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>الإعدادات</a></div></nav>
-
-
-
-
-
-
-
-
-
-
-
-
+<nav aria-label="التنقل"><div><a href="#today" data-n="today"><span><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>اليوم</a><a href="#days" data-n="days"><span><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span>الجدول</a><a href="#progress" data-n="progress"><span><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>المتابعة</a><a href="#method" data-n="method"><span><svg class="i" aria-hidden="true"><use href="#i-guide"/></svg></span>الطريقة</a><a href="#options" data-n="options"><span><svg class="i" aria-hidden="true"><use href="#i-set"/></svg></span>الإعدادات</a></div></nav>
 <script>const PG=[1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,746,752,759,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,921,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4918,4942,4969,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5287,5314,5332,5358,5386,5415,5430,5448,5461,5476,5495,5513,5543,5571,5597,5617,5642,5673,5703,5728,5759,5801,5830,5855,5883,5910,5932,5964,5994,6017,6044,6073,6099,6126,6138,6156,6177,6194,6208,6222],JZ=[1,149,260,386,517,641,751,900,1042,1201,1328,1479,1649,1803,2030,2215,2484,2674,2876,3215,3386,3564,3733,4090,4265,4511,4706,5105,5242,5673],SU=[["الفاتحة",1],["البقرة",8],["آل عمران",294],["النساء",494],["المائدة",670],["الأنعام",790],["الأعراف",955],["الأنفال",1161],["التوبة",1236],["يونس",1365],["هود",1474],["يوسف",1597],["الرعد",1708],["ابراهيم",1751],["الحجر",1803],["النحل",1902],["الإسراء",2030],["الكهف",2141],["مريم",2251],["طه",2349],["الأنبياء",2484],["الحج",2596],["المؤمنون",2674],["النور",2792],["الفرقان",2856],["الشعراء",2933],["النمل",3160],["القصص",3253],["العنكبوت",3341],["الروم",3410],["لقمان",3470],["السجدة",3504],["الأحزاب",3534],["سبأ",3607],["فاطر",3661],["يس",3706],["الصافات",3789],["ص",3971],["الزمر",4059],["غافر",4134],["فصلت",4219],["الشورى",4273],["الزخرف",4326],["الدخان",4415],["الجاثية",4474],["الأحقاف",4511],["محمد",4546],["الفتح",4584],["الحجرات",4613],["ق",4631],["الذاريات",4676],["الطور",4736],["النجم",4785],["القمر",4847],["الرحمن",4902],["الواقعة",4980],["الحديد",5076],["المجادلة",5105],["الحشر",5127],["الممتحنة",5151],["الصف",5164],["الجمعة",5178],["المنافقون",5189],["التغابن",5200],["الطلاق",5218],["التحريم",5230],["الملك",5242],["القلم",5272],["الحاقة",5324],["المعارج",5376],["نوح",5420],["الجن",5448],["المزمل",5476],["المدثر",5496],["القيامة",5552],["الانسان",5592],["المرسلات",5623],["النبأ",5673],["النازعات",5713],["عبس",5759],["التكوير",5801],["الانفطار",5830],["المطففين",5849],["الانشقاق",5885],["البروج",5910],["الطارق",5932],["الأعلى",5949],["الغاشية",5968],["الفجر",5994],["البلد",6024],["الشمس",6044],["الليل",6059],["الضحى",6080],["الشرح",6091],["التين",6099],["العلق",6107],["القدر",6126],["البينة",6131],["الزلزلة",6139],["العاديات",6147],["القارعة",6158],["التكاثر",6169],["العصر",6177],["الهمزة",6180],["الفيل",6189],["قريش",6194],["الماعون",6198],["الكوثر",6205],["الكافرون",6208],["النصر",6214],["المسد",6217],["الإخلاص",6222],["الفلق",6226],["الناس",6231]],WT=[237,111,85,79,122,117,249,149,146,243,272,190,84,91,86,88,91,78,55,139,129,61,99,126,39,146,174,95,169,136,116,278,303,163,119,138,182,119,81,165,105,135,139,74,110,83,110,128,69,70,89,76,63,92,110,151,92,94,58,70,212,108,57,158,174,145,219,462,190,124,96,96,80,146,142,127,108,167,79,99,237,132,177,73,87,191,173,102,100,275,130,407,121,252,89,208,206,234,100,251,129,88,195,142,107,85,87,168,578,102,129,191,121,112,140,230,149,134,114,247,205,96,98,86,185,84,178,115,93,109,132,178,195,114,136,144,129,61,122,195,98,113,238,148,70,113,217,101,161,346,259,234,131,53,134,119,244,157,62,100,87,111,77,77,152,154,101,113,65,62,311,215,103,163,116,91,165,121,113,168,217,113,104,439,270,68,129,94,113,127,242,363,155,513,158,219,110,186,40,96,158,100,420,250,230,108,205,126,81,194,127,116,103,97,128,95,139,126,154,342,210,167,177,453,141,229,205,319,215,143,118,105,88,49,274,303,182,320,232,448,213,346,194,247,86,132,224,69,67,207,78,138,430,333,238,495,162,253,91,354,150,318,178,221,312,467,264,173,167,85,312,233,273,239,128,127,125,189,238,281,166,329,84,158,103,129,96,100,1000,246,185,218,350,126,44,87,121,64,84,305,90,79,128,135,87,220,233,198,97,100,136,192,218,162,95,141,116,95,162,150,198,138,161,106,81,84,50,111,180,227,96,165,113,144,107,69,144,162,66,148,68,340,151,66,162,88,57,232,111,109,61,90,50,202,96,53,218,119,130,106,116,94,69,90,142,197,63,245,67,197,215,218,127,267,59,114,225,95,150,92,70,83,116,169,98,167,80,82,74,165,87,131,116,124,95,257,121,111,135,74,84,82,207,91,276,111,155,78,134,175,220,225,158,89,100,84,104,120,119,77,79,104,109,49,54,103,133,193,130,103,59,81,198,61,104,91,184,169,151,149,91,146,65,189,367,233,487,153,266,95,55,214,135,122,96,60,188,130,81,243,122,92,134,82,118,129,108,92,145,90,125,243,198,187,78,231,106,191,208,169,151,67,92,166,82,168,104,357,61,63,165,236,118,288,112,154,84,109,254,161,126,128,112,472,683,185,132,199,133,171,202,295,188,112,145,555,364,508,128,122,71,195,108,116,214,174,361,182,300,157,144,121,96,79,107,344,109,77,288,198,117,93,70,158,73,63,130,66,149,154,159,207,241,128,141,132,205,153,188,51,39,168,55,92,113,132,162,210,146,310,221,113,89,179,103,236,154,135,104,103,147,213,269,269,493,150,357,249,59,195,99,67,185,146,506,193,175,125,61,102,154,145,97,90,102,248,190,161,133,85,76,213,72,70,179,139,129,139,87,327,227,185,80,224,73,94,115,265,212,134,50,118,220,268,152,106,146,79,161,88,95,88,174,77,140,272,154,164,53,204,56,91,97,116,219,226,106,122,115,80,94,82,177,378,160,234,93,135,318,280,403,454,227,319,520,162,224,93,86,220,414,280,265,208,177,351,229,185,160,121,130,174,121,97,114,183,118,106,72,188,313,273,106,136,172,98,126,100,137,539,220,137,371,272,199,115,377,229,79,153,167,118,227,102,74,160,85,117,169,107,95,104,322,111,184,165,221,163,156,155,268,185,83,191,117,186,148,92,162,146,265,156,111,113,73,121,91,336,124,138,110,177,160,291,147,198,68,79,125,175,61,147,165,142,336,202,154,111,492,118,156,123,160,114,241,174,79,162,69,228,85,87,76,93,227,111,92,83,108,79,182,72,170,60,72,108,65,207,104,85,89,69,66,201,75,104,98,67,124,176,99,108,146,183,89,120,140,120,107,82,99,109,133,75,154,100,115,79,179,115,182,136,196,68,139,143,113,205,159,122,83,124,65,176,59,41,172,94,333,299,78,196,111,91,102,131,122,99,172,172,99,104,174,66,80,99,109,148,122,285,169,334,212,123,109,120,103,318,116,111,97,78,109,81,83,97,185,161,107,179,169,114,184,88,116,74,76,208,108,170,175,125,214,198,75,77,267,73,238,72,86,168,68,170,289,219,228,187,166,282,137,201,321,246,231,100,272,72,226,331,270,138,140,81,111,260,222,128,107,107,66,57,170,142,129,90,103,76,83,68,53,83,102,86,127,91,81,37,30,58,102,87,112,158,45,199,91,82,61,138,225,157,117,128,106,176,174,79,121,95,249,273,108,175,75,119,250,172,78,137,98,115,112,135,152,81,263,252,68,119,217,131,138,61,70,80,110,129,105,106,71,59,219,141,204,128,250,221,187,77,127,67,124,103,94,117,77,87,320,223,176,153,259,89,58,99,104,101,137,157,77,75,84,146,185,78,134,64,117,69,47,51,59,58,63,32,83,44,73,98,76,49,47,34,41,26,141,75,44,121,175,134,156,87,171,91,145,162,80,108,244,186,73,78,162,197,304,120,169,285,120,167,140,291,83,121,106,111,286,248,421,264,67,405,194,156,245,141,138,73,138,130,288,92,141,182,117,51,114,231,87,78,201,115,55,70,35,70,142,68,245,182,215,99,54,62,99,113,175,72,88,96,60,81,91,58,162,79,124,89,277,148,64,89,87,94,179,63,97,123,177,188,108,57,102,148,156,50,175,102,69,75,92,173,107,170,110,86,150,133,124,131,96,184,118,192,161,120,131,95,276,274,164,166,119,125,141,254,140,125,73,141,123,147,72,80,80,101,67,238,92,98,138,71,203,191,141,72,84,158,93,343,98,147,161,184,105,217,157,217,121,200,147,112,82,132,149,177,103,81,174,140,174,188,140,87,63,190,314,186,160,89,238,250,216,208,127,123,274,170,306,264,245,144,348,130,207,98,141,132,132,159,132,130,136,119,192,99,192,145,87,83,115,152,208,210,113,128,145,130,134,199,151,313,234,255,199,112,337,98,73,124,89,168,171,192,76,184,119,121,138,89,142,103,149,190,167,160,243,167,113,132,136,209,216,172,133,115,118,147,99,217,163,184,116,320,209,167,171,123,118,213,230,81,358,143,188,168,174,117,123,170,131,119,156,168,189,215,171,100,127,60,130,116,152,183,154,77,264,128,107,229,137,135,144,274,187,318,77,122,195,151,80,110,190,83,70,108,159,100,135,108,132,77,100,80,78,73,145,107,84,53,135,89,72,89,75,149,102,42,114,81,131,134,247,75,49,128,86,173,118,180,73,117,219,101,138,151,115,66,82,129,46,69,109,58,145,89,83,46,141,214,93,209,56,110,185,147,79,57,64,163,106,95,101,113,83,172,70,98,149,153,80,180,65,169,54,149,121,234,176,89,107,94,179,131,116,111,118,256,179,90,174,77,52,117,109,65,73,194,140,157,67,207,98,69,114,91,103,95,131,78,170,89,128,155,148,101,136,117,129,138,117,97,150,115,109,50,107,132,101,84,110,175,133,157,131,88,136,76,86,113,127,86,83,103,81,41,94,85,184,77,57,195,108,63,203,138,83,155,250,141,72,143,120,147,157,72,60,87,85,78,69,169,81,105,41,69,71,100,131,143,131,79,86,120,120,57,198,67,77,111,125,75,38,127,158,58,117,113,110,188,59,103,107,121,79,64,98,71,138,40,143,133,136,79,248,82,171,145,171,129,74,87,85,138,220,143,116,73,67,194,187,194,85,238,160,132,191,67,89,159,100,94,71,154,182,84,94,106,60,124,65,70,124,63,50,124,120,123,202,163,196,198,118,122,56,86,92,50,88,227,158,121,93,254,134,99,133,99,95,93,154,188,76,159,78,90,108,92,54,129,72,66,104,291,182,104,51,69,92,60,110,126,223,147,172,226,204,176,193,202,165,108,110,57,101,220,82,156,163,85,284,280,188,92,55,86,156,113,49,145,114,107,84,70,180,327,97,232,93,151,175,127,142,60,101,119,124,134,260,110,161,159,177,229,98,101,300,272,213,153,152,87,50,54,122,170,104,39,254,339,151,113,102,92,154,93,43,98,154,185,79,114,103,109,205,114,98,75,74,109,88,204,121,99,83,92,65,63,72,112,163,56,71,58,51,68,63,71,53,53,61,45,50,71,65,67,38,54,88,59,75,103,51,75,47,57,51,77,64,43,51,59,71,40,47,47,35,37,84,40,37,74,40,55,40,35,71,57,50,44,35,66,51,64,56,54,44,49,48,53,41,33,53,41,105,74,43,46,36,43,45,43,36,68,37,29,36,40,49,43,53,54,36,43,110,36,63,102,39,39,44,40,31,54,38,68,56,49,45,192,126,65,58,73,61,121,101,93,99,142,140,101,202,89,42,54,75,51,79,61,101,92,75,126,155,165,142,76,155,116,111,157,78,211,214,86,131,97,69,142,50,102,105,113,51,56,112,96,57,86,80,75,67,61,97,58,66,110,100,161,121,119,106,104,115,107,92,151,124,151,156,117,84,192,205,133,141,128,218,200,58,76,100,89,174,85,114,194,154,167,242,130,153,109,121,141,78,80,78,130,109,146,104,112,192,130,120,60,136,98,202,86,109,160,177,42,126,128,80,66,80,90,135,163,99,95,63,285,105,61,110,138,102,198,81,116,71,70,186,91,53,133,110,88,126,95,85,89,69,184,92,94,84,82,85,93,82,96,58,147,118,95,98,82,44,106,91,72,78,47,131,93,128,118,68,69,39,174,81,121,97,117,94,149,128,164,201,107,116,78,168,66,100,130,104,156,140,125,74,115,68,87,106,77,109,82,99,64,104,94,74,98,91,58,137,98,69,80,97,161,105,108,86,191,120,155,109,132,114,71,107,73,73,115,58,52,144,116,184,110,26,47,104,83,81,51,76,112,59,71,88,138,136,148,232,200,314,107,253,269,53,109,70,146,100,213,213,83,204,115,87,85,72,86,97,52,107,105,54,130,68,64,165,111,90,108,201,188,100,113,90,98,147,159,207,133,78,89,89,86,141,62,86,66,40,45,64,75,110,50,67,107,54,80,174,85,130,87,72,246,71,57,19,140,75,81,21,85,40,21,82,121,79,124,55,76,73,43,73,98,40,76,99,66,75,40,101,137,133,45,41,111,109,69,93,109,93,99,99,63,51,51,65,79,96,60,61,72,109,49,105,74,67,132,73,71,70,63,86,53,65,63,93,63,84,84,80,61,59,86,85,67,78,93,61,96,100,65,70,56,48,75,68,54,29,202,83,84,75,74,56,98,94,56,66,76,66,54,63,66,128,63,166,104,71,53,58,43,63,61,71,48,51,46,66,40,30,76,33,46,68,35,44,80,81,85,125,47,32,56,39,78,58,56,32,125,37,69,43,77,70,65,33,86,27,38,57,72,37,35,30,22,32,22,35,18,22,26,26,24,29,37,37,38,152,205,27,55,36,53,61,49,141,61,31,52,39,63,127,68,73,51,61,106,61,45,104,54,112,76,64,81,35,38,95,63,183,121,98,70,75,78,120,68,38,125,111,65,38,61,66,178,130,91,84,123,70,53,39,128,33,116,189,75,78,55,52,65,49,83,59,31,39,98,77,69,64,73,108,121,72,81,95,46,46,98,123,46,130,88,56,67,86,110,62,142,125,99,93,131,83,177,82,135,85,108,69,110,78,84,71,79,53,82,42,63,61,71,90,95,46,51,90,42,138,98,71,57,109,95,140,103,74,86,76,91,147,78,63,124,93,114,101,114,166,85,83,143,80,70,61,68,81,49,59,59,97,65,68,67,60,67,61,72,70,70,78,65,67,58,55,73,70,151,138,57,97,113,111,131,84,118,105,89,142,73,67,166,85,91,183,123,74,68,105,70,84,154,92,82,61,88,83,124,140,114,51,55,91,112,73,65,93,194,159,83,87,478,80,78,77,104,64,171,85,75,122,145,71,186,258,129,48,32,99,178,77,207,149,104,179,94,190,139,65,75,149,129,212,152,78,85,262,158,71,37,94,113,179,110,84,60,77,75,185,132,160,117,121,88,156,75,115,119,121,113,90,186,81,124,57,78,112,117,246,240,67,93,86,130,385,144,38,40,37,38,71,56,46,45,30,51,48,40,168,35,40,71,94,92,70,108,40,105,175,54,37,225,100,62,42,44,89,173,53,68,35,70,68,35,38,77,45,47,134,62,64,62,43,52,81,82,55,65,35,49,46,44,41,38,78,55,82,78,63,51,70,38,74,49,71,120,65,43,63,79,79,81,86,57,81,44,73,86,56,44,59,42,88,44,48,143,57,41,52,52,69,48,36,59,117,81,59,86,53,66,71,59,45,114,81,69,47,64,64,74,78,114,57,186,170,105,129,64,110,53,71,54,57,164,97,106,105,115,90,66,53,139,66,237,195,107,80,83,157,141,156,125,119,600,135,348,102,322,94,142,99,164,175,135,59,226,70,168,75,116,80,49,110,135,76,121,172,290,87,93,358,178,206,616,317,211,150,195,128,171,124,88,94,131,122,80,115,76,73,82,73,97,77,131,163,124,179,144,90,67,60,69,77,85,51,82,73,86,117,70,92,78,91,125,71,63,127,84,127,71,98,103,42,88,98,83,78,51,59,115,86,100,46,81,95,123,110,86,90,106,51,86,41,86,170,72,138,72,87,93,127,91,55,95,125,32,43,69,68,62,62,47,36,52,29,34,55,39,53,50,34,60,50,46,78,57,38,66,38,44,53,68,64,36,42,44,47,46,61,58,31,42,41,51,79,42,44,75,51,29,35,22,148,45,66,57,41,35,28,26,34,26,38,26,65,38,96,31,43,30,52,39,35,43,49,38,33,52,41,38,41,33,36,31,35,55,47,39,38,41,30,33,35,32,32,38,46,35,29,33,35,32,33,25,22,43,48,36,32,41,26,30,62,30,43,42,43,34,30,58,30,66,46,33,49,37,28,42,27,31,64,39,40,36,31,42,28,21,40,58,34,27,73,39,31,44,28,33,67,39,23,34,45,33,38,48,41,67,55,55,36,70,39,33,41,27,31,64,38,65,56,37,36,31,31,27,52,49,37,36,36,27,31,64,49,37,68,51,40,59,64,36,70,51,39,36,31,40,26,33,64,40,45,42,51,40,34,33,34,37,45,52,32,35,43,38,65,38,53,50,40,32,33,35,47,35,43,40,43,42,160,156,28,73,68,68,47,102,83,44,111,55,107,57,101,120,131,77,145,180,80,82,85,74,127,103,50,50,80,59,59,43,88,95,104,69,110,95,79,91,213,77,95,70,169,111,116,100,83,129,64,82,87,60,76,93,116,74,64,97,195,165,136,153,134,98,79,79,84,71,60,55,60,70,58,66,86,40,61,51,78,93,118,73,96,59,105,107,120,78,97,116,116,94,127,38,74,152,107,107,179,121,133,131,77,125,127,86,244,81,65,123,198,128,75,87,204,98,200,95,204,113,211,149,140,185,67,109,140,143,133,200,104,96,85,93,146,99,151,143,158,190,90,169,56,63,102,117,126,92,171,127,146,111,120,71,142,110,60,63,74,97,52,100,139,157,113,77,127,195,192,178,135,125,116,195,118,133,120,107,110,117,127,77,101,81,86,74,124,152,79,207,69,142,107,120,72,104,213,97,90,134,63,111,116,148,223,92,167,111,201,58,140,134,178,103,67,147,80,151,131,247,178,91,85,91,178,208,166,102,113,119,122,170,110,65,96,69,51,139,46,91,105,86,141,119,117,69,133,117,86,127,22,60,86,64,77,77,165,257,105,62,50,78,50,78,116,57,75,116,81,156,119,121,160,124,57,147,204,115,172,93,88,122,62,75,107,97,127,154,141,115,96,96,67,87,138,144,188,66,117,76,85,96,144,100,149,78,139,61,73,127,37,33,85,65,128,118,72,63,177,95,127,96,131,198,143,124,100,82,182,150,114,112,56,111,69,132,73,178,110,127,172,226,187,127,54,115,154,110,56,64,46,103,95,76,134,118,113,118,100,85,58,107,168,99,103,116,105,90,133,146,62,88,56,219,77,49,207,212,235,127,70,161,124,63,95,171,100,89,96,132,111,249,165,110,138,132,127,132,133,106,139,113,118,122,153,230,109,385,150,313,125,100,111,63,32,107,66,69,57,64,103,184,457,251,155,518,76,209,112,110,114,166,148,63,77,101,49,55,89,77,64,118,69,95,142,141,237,127,217,97,86,122,115,116,183,94,87,184,147,189,136,134,63,146,149,84,125,163,153,110,68,87,90,99,57,78,257,117,264,93,67,86,168,80,125,90,98,130,215,82,101,146,90,48,53,101,64,68,69,101,280,119,145,73,104,95,102,148,121,175,182,228,204,146,89,47,38,247,42,35,34,110,27,86,117,52,160,137,130,69,119,177,107,86,104,133,195,79,161,209,123,135,181,191,176,126,31,31,28,37,59,59,82,94,70,101,105,68,100,97,53,43,97,69,81,54,58,102,33,40,54,51,86,54,84,82,45,91,79,69,98,69,72,67,103,65,44,60,41,80,76,156,54,62,60,70,91,68,75,51,58,44,32,48,90,44,68,43,48,102,84,87,58,80,61,95,66,59,66,62,73,81,79,75,88,117,70,70,136,22,22,21,49,48,29,56,29,44,67,23,29,33,34,52,27,26,43,37,43,56,44,29,26,31,41,47,36,55,42,32,42,35,61,57,38,39,39,34,31,25,23,25,34,29,41,32,25,41,39,35,57,29,40,35,46,26,49,35,37,42,39,42,37,55,42,37,39,34,40,37,42,35,46,43,35,34,32,34,34,28,31,29,43,40,31,29,22,28,46,25,35,29,32,34,52,47,40,29,27,152,38,33,57,41,29,38,26,33,38,47,82,39,52,42,42,41,41,31,38,41,38,36,51,47,34,36,36,27,36,36,34,34,33,28,41,31,34,37,36,36,39,41,37,41,45,37,51,48,39,34,37,28,21,26,40,78,31,35,28,31,31,37,29,31,29,40,37,34,50,31,34,28,32,32,52,28,29,40,29,34,144,38,60,67,51,81,60,78,51,71,41,55,57,38,57,52,73,62,37,58,55,148,98,218,59,192,111,106,77,53,48,70,52,64,80,56,35,39,48,41,74,45,76,88,74,45,49,63,43,39,59,37,39,39,37,39,37,29,66,76,68,62,47,37,63,57,23,25,54,45,51,57,38,45,85,56,35,40,41,31,32,40,35,36,60,68,36,36,170,82,221,111,180,226,218,209,183,164,54,41,51,38,133,98,98,112,64,127,184,131,222,106,73,104,81,55,139,33,55,115,74,70,117,115,85,277,79,68,145,199,105,89,145,137,181,81,147,81,126,107,152,97,117,93,65,83,86,122,97,56,106,66,117,50,153,140,138,64,271,83,168,135,139,125,56,104,94,174,78,231,141,101,124,122,117,101,71,117,108,90,124,57,117,217,117,60,60,159,129,92,261,182,80,104,53,99,207,184,77,180,79,96,177,79,116,159,97,84,118,156,88,102,142,108,95,85,44,106,178,104,138,92,129,166,86,72,195,109,152,216,83,74,83,58,48,48,113,88,78,110,223,80,108,56,188,122,98,125,125,37,60,60,128,125,63,71,105,110,115,144,66,153,167,147,120,50,60,93,129,137,77,82,161,90,93,102,129,170,131,32,96,131,82,94,161,103,153,173,69,81,94,224,125,81,195,77,81,234,104,97,136,76,125,11,76,65,150,93,155,120,102,102,155,102,272,206,265,136,100,181,76,143,162,201,194,148,89,107,115,89,104,72,83,48,86,45,58,116,79,100,49,92,60,106,48,113,221,106,127,203,111,88,143,196,103,126,29,59,54,70,49,65,65,97,88,92,87,146,39,68,60,85,66,114,95,61,87,142,102,63,69,42,58,73,63,76,184,129,55,94,69,70,87,74,72,50,62,65,50,95,99,59,102,88,59,119,65,86,67,69,46,64,90,77,69,83,55,142,67,88,76,66,64,59,55,125,67,52,46,42,51,62,58,42,83,54,59,72,77,104,88,66,50,46,125,27,61,35,46,51,66,73,30,54,41,51,54,49,57,56,66,59,60,43,38,43,43,47,34,27,35,40,63,56,49,47,50,29,55,43,81,58,60,50,74,64,31,27,43,27,54,56,46,44,44,29,58,43,50,101,56,62,41,123,45,45,53,126,80,25,85,70,106,64,94,85,110,78,123,173,97,113,60,148,97,140,118,102,105,78,82,72,95,91,118,75,103,127,60,70,125,51,117,167,106,74,95,158,120,154,125,118,85,71,298,133,182,110,71,207,158,94,94,126,100,223,80,124,147,139,111,120,149,144,191,165,114,111,226,28,32,67,44,50,100,63,161,84,76,251,161,54,101,111,213,91,86,72,66,113,120,77,87,75,107,86,142,94,94,97,108,61,212,153,105,38,155,155,191,69,48,87,179,255,147,76,104,238,206,183,144,66,150,91,87,73,138,311,227,214,109,409,226,163,131,71,78,123,197,48,221,86,245,211,150,188,150,106,121,74,145,75,50,62,58,90,85,38,77,40,66,53,35,62,64,88,60,44,56,40,40,72,37,37,31,67,59,56,51,54,42,38,48,40,42,95,75,93,88,45,55,60,50,67,96,142,25,25,27,32,27,28,28,24,22,32,32,34,53,35,63,41,34,43,35,34,40,60,46,59,40,38,60,63,53,39,44,35,33,44,47,60,52,41,52,49,52,45,60,51,49,48,39,48,48,64,79,40,36,46,49,54,49,73,55,131,21,21,27,27,27,27,22,33,30,33,35,40,46,41,90,38,67,52,57,138,48,57,57,44,49,51,55,55,51,49,55,44,52,49,54,52,70,37,50,41,60,58,70,57,60,75,73,44,137,28,25,25,24,21,26,19,31,31,28,28,28,25,25,31,28,35,31,31,31,25,143,25,29,92,77,83,68,88,114,197,27,29,35,36,27,33,36,26,35,30,29,29,47,27,36,30,28,35,27,57,27,24,35,38,22,38,36,30,22,33,156,57,55,51,36,51,64,56,70,37,43,62,36,42,40,30,51,40,59,46,30,51,27,64,53,40,59,53,38,30,65,50,30,62,41,49,68,38,28,50,36,58,59,36,37,49,34,58,31,51,53,39,37,41,44,133,25,23,25,37,39,48,37,67,37,49,42,42,46,42,42,37,35,31,32,35,40,35,51,35,23,44,35,54,35,32,35,115,35,56,35,51,35,46,35,62,36,45,39,36,34,36,21,36,30,36,33,36,67,36,58,36,36,36,37,36,27,36,18,36,31,36,34,37,25,37,33,37,40,37,46,37,45,143,29,22,28,26,28,28,45,45,33,28,25,25,28,25,34,33,39,36,28,29,16,32,32,42,28,39,20,19,17,19,20,30,20,28,25,20,22,23,25,39,22,20,25,36,42,72,29,33,39,43,31,31,33,27,30,36,27,42,54,57,54,28,43,46,21,24,39,55,46,37,51,45,31,33,36,27,22,33,31,41,41,36,31,50,38,36,36,34,39,34,47,22,22,31,33,179,69,69,209,60,83,123,111,109,235,71,168,205,158,105,186,88,91,186,299,189,120,105,100,233,126,326,168,148,239,168,152,193,136,111,244,253,159,129,214,142,176,114,65,68,96,112,108,62,56,382,192,317,109,89,102,152,274,160,222,186,224,131,84,167,88,119,98,142,101,90,161,98,164,146,423,99,88,308,82,112,96,133,148,372,139,291,141,190,65,60,80,172,177,96,76,87,69,100,104,61,230,203,154,68,70,177,120,79,130,149,122,144,248,87,79,172,129,135,168,172,144,163,89,202,73,73,91,83,121,104,80,175,118,118,118,78,171,78,160,101,59,392,212,119,185,91,223,142,98,52,113,227,145,209,81,183,147,119,175,86,349,113,218,180,141,169,86,99,69,104,57,54,86,99,63,51,63,65,48,97,68,80,52,102,88,71,77,89,54,51,59,91,99,86,72,148,37,36,31,28,28,70,29,34,33,28,34,28,31,59,25,68,18,41,22,22,39,29,39,26,36,21,42,37,36,33,55,57,39,36,24,28,28,63,26,54,55,78,71,33,46,37,68,64,41,96,33,130,18,30,36,40,46,105,30,52,45,46,45,37,46,30,41,65,42,62,32,25,20,21,62,63,25,30,25,23,18,23,49,38,34,33,30,30,29,21,27,43,40,29,39,29,30,34,30,36,33,24,30,144,29,27,73,26,26,20,33,30,29,63,21,29,37,20,20,29,19,29,27,30,20,37,36,26,36,40,31,34,63,50,41,36,40,31,40,36,46,36,53,51,66,64,67,195,37,42,101,44,37,121,29,47,45,37,69,36,27,49,52,40,43,37,36,79,28,87,57,85,60,67,109,198,61,54,49,63,77,57,68,83,74,63,66,88,84,47,63,68,54,71,49,44,70,101,77,63,47,76,85,139,27,33,43,37,49,37,44,59,53,58,34,39,65,80,50,56,44,52,476,138,16,17,20,21,24,20,29,29,30,29,30,20,24,23,34,21,19,19,20,12,17,23,31,27,17,23,21,19,21,336,17,20,23,24,19,38,28,23,24,19,21,30,27,30,28,24,35,35,27,20,49,32,21,20,67,143,34,38,36,36,29,22,18,27,38,17,31,42,34,25,34,31,34,25,30,23,26,23,27,30,30,19,23,30,30,23,23,30,21,24,34,31,30,43,43,176,73,50,53,56,50,52,55,59,44,54,36,64,50,56,37,46,31,67,44,83,46,43,51,33,49,69,75,53,69,70,139,23,24,23,24,21,27,27,27,27,26,21,20,34,31,27,29,32,31,32,29,22,30,29,30,22,55,29,40,35,35,32,22,29,26,32,29,42,32,29,33,26,48,33,29,43,29,40,29,32,135,25,29,20,23,29,25,23,29,27,30,35,29,40,29,22,32,43,36,36,29,23,29,40,26,19,36,32,29,39,26,22,23,20,41,32,72,91,54,102,138,23,23,23,23,26,25,26,20,45,28,34,28,26,26,42,32,29,31,29,18,20,19,31,44,34,42,26,35,31,35,25,28,35,34,31,19,31,31,53,29,42,26,25,34,59,130,20,25,27,19,17,22,22,14,19,20,17,17,19,16,15,25,19,24,20,21,21,24,30,25,24,22,17,20,17,16,24,22,26,16,19,35,22,20,28,17,30,141,32,29,29,29,29,29,31,23,28,29,29,29,29,28,24,26,28,31,37,23,31,39,36,34,23,34,36,57,131,30,26,28,32,45,32,30,30,26,20,26,29,29,28,29,32,33,55,125,49,41,39,17,38,36,26,17,29,34,37,51,49,43,31,41,39,27,17,24,29,29,37,29,49,24,33,59,33,50,46,33,50,30,42,142,27,24,30,27,58,36,34,34,39,27,21,33,25,33,25,22,25,28,27,46,33,31,28,67,147,27,24,29,29,27,50,70,67,109,109,27,29,30,27,24,32,22,37,34,27,22,127,26,20,30,27,21,34,25,24,27,25,24,18,20,24,17,34,128,20,21,25,22,22,46,21,26,20,24,30,30,21,24,37,30,36,28,146,26,22,26,28,36,34,28,23,22,28,25,26,25,25,25,45,33,33,31,30,28,26,41,26,30,131,19,26,24,32,35,26,42,48,31,32,34,35,29,84,69,37,43,39,34,39,37,75,38,38,30,38,39,25,22,145,30,23,36,38,33,30,28,25,27,28,31,16,34,25,30,78,33,55,27,126,25,27,25,27,25,22,34,24,24,27,24,46,60,22,126,25,31,21,27,21,24,28,21,24,35,22,32,28,35,26,30,35,41,41,21,120,25,31,40,36,35,28,31,35,35,33,131,28,26,26,30,28,28,26,129,19,27,42,29,66,30,35,135,26,26,24,30,29,23,26,24,20,32,23,27,30,43,26,20,23,35,143,38,40,68,35,201,46,25,79,135,114,78,153,146,40,34,36,31,63,47,45,130,29,29,27,27,38,34,38,52,36,46,125,26,42,60,56,40,36,38,26,34,24,137,36,32,36,48,30,44,50,113,35,109,129,39,37,41,39,35,43,35,27,148,45,47,43,37,126,63,55,78,151,53,60,38,60,43,45,141,40,48,137,41,51,48,51,41,146,80,78,137,53,44,48,44,135,36,44,53,144,36,53,64,53,144,33,33,58,67,47];</script>
 <script>
 {
-const $=i=>document.getElementById(i),N=6236;
+const $=i=>document.getElementById(i),N=6236,ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`,KI={r:'back',n:'new',v:'mic'};
 // ---- ترتيب الحفظ: من الناس إلى البقرة، وآيات كل سورة من أولها
 const pg=[],jz=[],su=[];
 const fill=(a,st,get)=>st.forEach((x,i)=>{for(let g=get(x),e=i+1<st.length?get(st[i+1]):N+1;g<e;g++)a[g]=i+1});
@@ -158,7 +216,7 @@ try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.log){S={...S,...x};S.u
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const F=o=>{const f=new Intl.DateTimeFormat('ar-QA-u-nu-latn-ca-gregory',o);return d=>f.format(d)};
-const long=F({weekday:'long',day:'numeric',month:'long',year:'numeric'}),short=F({weekday:'long',day:'numeric',month:'long'}),full=F({day:'numeric',month:'long',year:'numeric'}),mon=F({month:'long',year:'numeric'});
+const long=F({weekday:'long',day:'numeric',month:'long',year:'numeric'}),short=F({weekday:'long',day:'numeric',month:'long'}),full=F({day:'numeric',month:'long',year:'numeric'}),mon=F({month:'long',year:'numeric'}),wd=F({weekday:'long'}),mo=F({month:'long'});
 // ---- الحساب
 const phase=p=>p>=T?'z':p<endOf[S.o]?'r':'n';
 const kind=(p,d)=>{const k=phase(p),y=d.getDay();return p===0?k:k==='z'||y===5||(k==='n'&&y===6)?'v':k};
@@ -202,7 +260,7 @@ const mini=l=>{if(!E||!l.length)return'';const[a,b]=ends(l);return`<span class="
 const KN={r:'استرجاع',n:'حفظ جديد',v:'تسميع الأسبوع'};
 // ---- الرسم
 const star=[...Array(16)].map((_,i)=>{const r=i%2?38.3:50,a=(i*22.5-90)*Math.PI/180;return(50+r*Math.cos(a)).toFixed(1)+'% '+(50+r*Math.sin(a)).toFixed(1)+'%'}).join(',');
-$('map').style.setProperty('--star',`polygon(${star})`);
+document.documentElement.style.setProperty('--star',`polygon(${star})`);
 let plan=[],cur=null;
 const pl=n=>({.5:'نصف صفحة',1.5:'صفحة ونصف'})[n]||nP(n);
 // المقدار المعتاد لورد اليوم: مقدار أكبر سوره نصيبًا، قبل زيادة اليوم أو إنقاصه
@@ -216,14 +274,14 @@ function draw(){
   const [ly,lm,ld]=ahead?last.d.split('-').map(Number):[];const start=ahead?new Date(ly,lm-1,ld+1):now;
   plan=sim(S.pos,S.far,start,week());cur=plan[0]||null;
   // اليوم
-  const ps=isDone?null:paceOf();$('pace').hidden=!ps;if(ps){$('p-v').textContent='ورد اليوم: '+pl(ps.v);$('p-s').textContent=ps.v===ps.u?'زده إن وجدت طاقة، وأنقصه إن ضاق يومك':`لهذا اليوم فقط، والمعتاد ${pl(ps.u)}`;$('p-dn').disabled=ps.v<=ST[0];$('p-up').disabled=ps.v>=ST[ST.length-1]}
+  const ps=isDone?null:paceOf();$('pace').hidden=!ps;if(ps){$('p-v').textContent='ورد اليوم: '+pl(ps.v);$('p-s').textContent=ps.v===ps.u?'زده أو أنقصه لهذا اليوم':`لهذا اليوم فقط، والمعتاد ${pl(ps.u)}`;$('p-dn').disabled=ps.v<=ST[0];$('p-up').disabled=ps.v>=ST[ST.length-1]}
   $('done').hidden=isDone||fin;$('more').hidden=!isDone||fin;$('undo').hidden=!S.log.length;
   if(fin){$('date').textContent=long(now);$('main').textContent='أتممت حفظ القرآن';$('pages').textContent='بارك الله لك فيه. داوم على مراجعة جزء كل يوم.';$('tasks').innerHTML='';$('mus').innerHTML='';$('edge').innerHTML=''}
   else{const c=cur,s=segs(c.a,c.b),ns=segs(c.ns,S.pos);
     $('date').textContent=(isDone?'أتممت ورد اليوم. التالي: ':'')+long(c.day);
     $('main').textContent=s.length?txt(s):'يوم مراجعة';
     const mins=c.k==='v'?0:(C[c.b]-C[c.a])*(c.k==='r'?10:35),tot=Math.round((mins+(c.k==='v'?(C[c.b]-C[c.a])*2:(C[S.pos]-C[c.ns])*1.7)+c.f.min*1.7)/5)*5;
-    $('pages').textContent=`${KN[c.k]}${s.length?'، '+pp(s):''}، نحو ${tot} دقيقة مع المراجعة`;
+    $('pages').innerHTML=chips(c.k,s)+`<span class="chip">${ic('clock')}نحو ${tot} دقيقة مع المراجعة</span>`;
     if(E&&s.length){const[a,b]=ends(s);$('edge').innerHTML=`<dl class="edge"><dt>من أول ${ref(a)}</dt><dd class="q">${head(a)}</dd><dt>إلى آخر ${ref(b)}</dt><dd class="q">${tail(b)}</dd></dl>`}else $('edge').innerHTML='';
     const L=[];
     if(c.k==='v')L.push(['w','سمّع ورد الأسبوع كاملًا',s.length?'غيبًا على شيخ أو زميل، ثم راجع دفتر الأخطاء':'لا ورد سابق بعد، فاكتفِ بمراجعة البعيد']);
@@ -231,24 +289,25 @@ function draw(){
     if(c.f.seg.length)L.push(['f',`البعيد: ${c.f.min<c.f.goal-.5?'كل محفوظك القديم':FAR[c.f.goal]+' من المحفوظ'}`,`${txt(c.f.seg)}. تختمه ${c.f.cyc===1?'كل يوم':c.f.cyc===2?'كل يومين':`كل ${c.f.cyc} ${c.f.cyc<=10?'أيام':'يومًا'}`} تقريبًا. سمّعه غيبًا، وافتح المصحف عند التعثر`,c.f.seg]);
     if(c.k!=='v')L.push(['p','صلِّ بورد اليوم','في السنن أو قيام الليل']);
     const ticks=S.t.d===key(c.day)?S.t.x:[];
-    $('tasks').innerHTML=L.map(x=>`<li><label><input type="checkbox" id="t-${x[0]}" ${ticks.includes(x[0])?'checked':''} ${isDone?'disabled':''}><span><b>${x[1]}</b><span>${x[2]}</span>${mini(x[3]||[])}</span></label></li>`).join('');
-    $('mus').innerHTML=s.length?`<a href="https://quran.com/page/${pg[Q[c.a]]}" target="_blank" rel="noopener">افتح الصفحة ${pg[Q[c.a]]} في المصحف</a>`:''}
+    $('tasks').innerHTML=L.map(x=>`<li><label><span class="ico">${ic({n:'near',f:'far',p:'pray',w:KI[c.k]}[x[0]])}</span><span><b>${x[1]}</b><span class="s">${x[2]}</span>${mini(x[3]||[])}</span><input type="checkbox" id="t-${x[0]}" ${ticks.includes(x[0])?'checked':''} ${isDone?'disabled':''}></label></li>`).join('');
+    $('mus').innerHTML=s.length?`<a class="link" href="https://quran.com/page/${pg[Q[c.a]]}" target="_blank" rel="noopener">${ic('ext')}افتح الصفحة ${pg[Q[c.a]]} في المصحف</a>`:''}
+  $('todo').hidden=!$('tasks').innerHTML;
   // النجوم
   const tot=Array(31).fill(0),got=Array(31).fill(0);for(let g=1;g<=N;g++){tot[jz[g]]+=w(g);if(at[g]===undefined?S.pos>0:at[g]<S.pos)got[jz[g]]+=w(g)}
   const cj=fin?0:jz[Q[S.pos]];
   $('map').innerHTML=[...Array(30)].map((_,i)=>{const j=30-i,p=Math.floor(100*got[j]/tot[j]+.01),old=at[s1(su[JZ[j-1]])]<endOf[S.o]||JZ[j-1]>=s0(S.o);
-    return`<div class="${j===cj?'now':''}" title="الجزء ${j}: ${p}%"><i style="--p:${p}%;--c:${old?'#5fb0b1':'var(--deep)'}"></i>${j}</div>`}).join('');
+    return`<div class="${j===cj?'now':''}" title="الجزء ${j}: ${p}%"><i style="--p:${p}%;--c:${old?'#5fb0b1':'#ffffff38'}"></i><span>${j}</span></div>`}).join('');
   const pagesDone=Math.round(C[S.pos]);
-  $('sum').textContent=S.pos?`المحفوظ ${pagesDone?nP(pagesDone):'أقل من صفحة'} من 604`:'لم يبدأ الحفظ بعد';$('tot').firstChild.style.width=100*pagesDone/604+'%';
+  $('sum').textContent=S.pos?`المحفوظ ${pagesDone?nP(pagesDone):'أقل من صفحة'} من 604`:'لم يبدأ الحفظ بعد';$('sum2').textContent=$('sum').textContent;$('tot').firstChild.style.width=100*pagesDone/604+'%';
   // المتابعة
   const okd=new Set(S.log.map(x=>x.d)),f0=S.log.length?S.log[0].d:today,st=d=>{const k=key(d);return(okd.has(k)?'ok':k<today&&k>=f0?'no':k>today?'fut':'')+(k===today?' now':'')};
   const sun=add(now,-now.getDay()),D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   const lab=c=>c.includes('ok')?'تم':c.includes('no')?'فات':'';
-  $('strip').innerHTML=D.map((n,i)=>{const d=add(sun,i),c=st(d);return`<div class="${c}" title="${n} ${lab(c)}">${n}<b>${c.includes('ok')?'✓':d.getDate()}</b></div>`}).join('');
+  $('strip').innerHTML=D.map((n,i)=>{const d=add(sun,i),c=st(d);return`<div class="${c}" title="${n} ${lab(c)}">${n}<b>${c.includes('ok')?ic('check'):d.getDate()}</b></div>`}).join('');
   $('cal').innerHTML=D.map(n=>`<span>${n}</span>`).join('')+[...Array(35)].map((_,i)=>{const d=add(sun,i-28),c=st(d);return`<div class="${c}" title="${short(d)} ${lab(c)}">${d.getDate()}</div>`}).join('');
   let run=0;for(let d=okd.has(today)?now:add(now,-1);okd.has(key(d));d=add(d,-1))run++;
   const wk=D.filter((_,i)=>okd.has(key(add(sun,i)))).length;
-  $('nums').innerHTML=[[S.days,'مجموع أيام الإتمام'],[run,'أيام متتالية'],[`${wk} من 7`,'هذا الأسبوع']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('nums').innerHTML=[[S.days,'مجموع أيام الإتمام','check'],[run,'أيام متتالية','flame'],[`${wk} من 7`,'هذا الأسبوع','cal']].map(x=>`<div>${ic(x[2])}<b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   // المرحلتان
   const r=plan.filter(x=>x.k!=='v'&&x.a<endOf[S.o]),n=plan.filter(x=>x.k!=='v'&&x.a>=endOf[S.o]),z=plan[plan.length-1];
   $('end').innerHTML=fin?'تم الختم بحمد الله.':`إن انتظمت من اليوم تختم في <b>${full(z.day)}</b>. الموعد يُحسب من جديد كلما سجّلت وردًا أو فاتك يوم.`;
@@ -259,7 +318,7 @@ function draw(){
   $('road').innerHTML=bar(r,`الاسترجاع حتى ${name(S.o)}`,endOf[S.m],endOf[S.o],'6 أيام في الأسبوع، والجمعة لتسميع ما استرجعته.')
     +bar(n,'الحفظ الجديد حتى البقرة',endOf[S.o],T,'من الأحد إلى الخميس، والجمعة والسبت للمراجعة.');
   // السور
-  let h='';for(let s=S.m-1;s>1;s--){if(S.pos>=endOf[s]){h+=`<div><b>${name(s)}</b><span>تمت</span></div>`;continue}const x=plan.find(x=>x.k!=='v'&&x.b>=endOf[s]);if(x)h+=`<div><b>${name(s)}</b><span>${full(x.day)}</span></div>`}
+  let h='';for(let s=S.m-1;s>1;s--){if(S.pos>=endOf[s]){h+=`<div class="ok"><b>${name(s)}</b><span>${ic('check')}تمت</span></div>`;continue}const x=plan.find(x=>x.k!=='v'&&x.b>=endOf[s]);if(x)h+=`<div><b>${name(s)}</b><span>${full(x.day)}</span></div>`}
   $('miles').innerHTML=h;
   // الإعدادات
   const lo=S.pos<endOf[S.o]?S.o:2,act=document.activeElement&&document.activeElement.dataset.s;let ph='';
@@ -269,9 +328,10 @@ function draw(){
   $('s-m').value=m;$('s-o').value=S.o;$('s-r').value=S.r;$('s-n').value=S.n;$('s-v').value=S.v;
   const ms=[...new Set(plan.map(x=>mon(x.day)))];$('month').innerHTML='<option value="">انتقل إلى شهر</option>'+ms.map(x=>`<option>${x}</option>`).join('');
   off=0;drawWeek()}
+const chips=(k,s)=>`<span class="chip k ${k}">${ic(KI[k])}${KN[k]}</span>`+(s.length?`<span class="chip">${ic('book')}${pp(s)}</span>`:'');
 const row=x=>{const s=segs(x.a,x.b);return{d:short(x.day),m:s.length?txt(s):'مراجعة البعيد فقط',k:KN[x.k]+(s.length?'، '+pp(s):''),f:txt(x.f.seg),s}};
 function drawWeek(){const l=plan.slice(off,off+7);$('prev').disabled=!off;$('next').disabled=off+7>=plan.length;
-  $('week').innerHTML=l.map(x=>{const r=row(x);return`<div class="${x.k==='v'?'rev':''}"><span>${r.d}</span><div><b>${r.m}</b><br><span>${r.k}</span>${mini(r.s)}</div><span>${r.f?'البعيد: '+r.f:''}</span></div>`}).join('')}
+  $('week').innerHTML=l.map(x=>{const r=row(x);return`<div class="${x.k==='v'?'rev':''}"><div class="dt">${wd(x.day)}<b>${x.day.getDate()}</b>${mo(x.day)}</div><div><span class="t">${r.m}</span><div class="chips">${chips(x.k,r.s)}</div>${mini(r.s)}${r.f?`<div class="far">${ic('far')}<span>البعيد: ${r.f}</span></div>`:''}</div></div>`}).join('')}
 // ---- الحفظ
 let cloud=null,ready=false,busy=false,dirty=false;
 const say=t=>$('sync').textContent=t;
@@ -304,6 +364,12 @@ $('s-v').innerHTML='<option value="0">تلقائي حسب محفوظك</option>'
 $('s-m').onchange=e=>{S.m=+e.target.value;S.pos=endOf[S.m];S.far=0;S.log=[];if(S.o>S.m)S.o=S.m;save();draw()};
 $('s-o').onchange=e=>{S.o=Math.min(+e.target.value,S.m);save();draw()};
 $('s-r').onchange=e=>{S.r=+e.target.value;save();draw()};$('s-n').onchange=e=>{S.n=+e.target.value;save();draw()};
+// ---- المظهر
+const mq=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement;
+const theme=()=>{const t=root.dataset.theme||'',d=t?t==='dark':mq.matches;$('dk').media=d?'all':'not all';document.querySelector('meta[name=theme-color]').content=d?'#06282b':'#0a5a60';
+  document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
+$('theme').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t)root.dataset.theme=t;else delete root.dataset.theme;try{t?localStorage.setItem('hifz-theme',t):localStorage.removeItem('hifz-theme')}catch{}theme()};
+mq.addEventListener('change',theme);theme();
 // ---- شاشة البداية
 $('g-m').innerHTML=opts;$('g-r').innerHTML=$('s-r').innerHTML;$('g-n').innerHTML=$('s-n').innerHTML;$('g-r').value=S.r;$('g-n').value=S.n;
 const gOld=()=>{const m=+$('g-m').value,o=+$('g-o').value||115;$('g-o').innerHTML='<option value="115">لا</option>'+[...Array(m-2)].map((_,i)=>`<option value="${m-1-i}">${name(m-1-i)}</option>`).join('');$('g-o').value=o<m?o:115;$('g-rl').hidden=$('g-o').value==='115'};
