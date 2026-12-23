@@ -192,6 +192,7 @@ nav a span{display:grid;place-items:center;width:52px;height:30px;border-radius:
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>المقدار اليومي</h2><div class="f">
 <label>الاسترجاع<small id="h-r"></small><select id="s-r"></select></label>
 <label>الحفظ الجديد<small id="h-n"></small><select id="s-n"></select></label>
+<label>مراجعة القريب<small>آخر ما حفظته، تسمّعه كل يوم. التلقائي حفظ آخر 5 أيام، من 10 صفحات إلى 40.</small><select id="s-c"></select></label>
 <label>مراجعة البعيد<small>التلقائي نصف جزء، ثم جزء إذا بلغ محفوظك 160 صفحة.</small><select id="s-v"></select></label></div></section>
 <section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>أيام الأسبوع</h2><p class="hint">حدد لكل يوم: حفظ، أو مراجعة بلا جديد، أو راحة تامة. يوم الراحة لا يقطع تتابعك.</p><div class="seg" id="wp" role="group" aria-label="اختيار سريع"><button data-w="">المعتاد</button><button data-w="wwwwwww">كل يوم</button></div><div id="wd"></div><p id="w-msg" role="status"></p></section>
 <details id="perbox" class="card wide"><summary><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>مقدار خاص لكل سورة<svg class="i" aria-hidden="true"><use href="#i-d"/></svg></summary><p class="hint">زد المقدار في السور السهلة وأنقصه في الصعبة. ما لم تحدده يبقى على المقدار المعتاد.</p><div id="per"></div></details>
@@ -213,7 +214,7 @@ for(let s=114;s>1;s--){for(let g=s0(s);g<=s1(s);g++){at[g]=Q.length;Q.push(g)}en
 const C=[0];Q.forEach((g,i)=>C.push(C[i]+w(g)));
 const T=Q.length,brk=i=>i>=T||pg[Q[i]]!==pg[Q[i-1]]||su[Q[i]]!==su[Q[i-1]];
 // ---- الحالة
-const base=()=>({m:115,o:115,r:2,n:1,v:0,p:{},x:null,w:[],go:'',pos:0,far:0,log:[],days:0,t:{d:'',x:[]},u:0});
+const base=()=>({m:115,o:115,r:2,n:1,v:0,c:0,p:{},x:null,w:[],go:'',pos:0,far:0,log:[],days:0,t:{d:'',x:[]},u:0});
 const KEY='hifz-plan-1';let S=base(),more=false,off=0;
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.log){S={...S,...x};S.u=S.u||1;S.p=S.p||{}}}catch{}
 // ---- التواريخ
@@ -241,6 +242,9 @@ function cut(p,k,v){const K0=K,lim=k==='r'?endOf[S.o]:T,t=v||1;{const K=v?C:K0;i
   let best=0,bd=9,any=p+1,ad=9;
   for(let i=p+1;i<=lim;i++){const x=K[i]-K[p],e=Math.abs(x-t);if(e<ad){ad=e;any=i}if(x>=t*.65&&x<=t*1.35&&brk(i)&&e<bd){bd=e;best=i}if(x>t*1.35)break}
   return best||any}}
+// مقدار القريب بالصفحات: S.c، و0 تلقائي: حفظ آخر 5 أيام، من 10 صفحات إلى 40
+const NEAR={5:'5 صفحات',10:'10 صفحات (نصف جزء)',15:'15 صفحة',20:'20 صفحة (جزء)',30:'30 صفحة (جزء ونصف)',40:'40 صفحة (جزآن)',60:'60 صفحة (3 أجزاء)'};
+const nearOf=p=>S.c||Math.min(40,Math.max(10,Math.ceil(5*(phase(p)==='r'?S.r:S.n))));
 const back=(p,n)=>{let i=p;const f=endOf[S.m];while(i>f&&C[p]-C[i]<n-.05)i--;while(i>f&&!brk(i))i--;return Math.min(i,p)};
 const FAR={10:'نصف جزء',20:'جزء',30:'جزء ونصف',40:'جزآن',604:'كل المحفوظ'};for(let j=3;j<30;j++)FAR[j*20]=j+(j<=10?' أجزاء':' جزءًا');// مقدار البعيد بالصفحات، و0 تلقائي
 function farOf(ns,cur){const goal=S.v||(C[ns]>=160?20:10),out=[];let sum=0,g=cur;
@@ -249,7 +253,7 @@ function farOf(ns,cur){const goal=S.v||(C[ns]>=160?20:10),out=[];let sum=0,g=cur
     if(sum>=goal-.1&&pg[g+1]!==pg[g])break}
   return{seg:out,cur:g,goal,min:Math.min(goal,sum),cyc:Math.max(1,Math.round(C[ns]/goal*7/(7-[...lastW()].filter(x=>x==='o').length)))}}
 function sim(p,far,day,wk){const out=[];wk=[...wk];
-  for(let i=0;i<9000&&p<T;i++,day=add(day,1)){const k=kind(p,day);if(k==='o'){out.push({day,k,a:p,b:p,ns:p,f:{seg:[],cur:far,min:0}});continue}const b=k==='v'?p:cut(p,k,boost(day)),ns=back(p,10),f=farOf(ns,far);
+  for(let i=0;i<9000&&p<T;i++,day=add(day,1)){const k=kind(p,day);if(k==='o'){out.push({day,k,a:p,b:p,ns:p,f:{seg:[],cur:far,min:0}});continue}const b=k==='v'?p:cut(p,k,boost(day)),ns=back(p,nearOf(p)),f=farOf(ns,far);
     wk=wk.filter(x=>x[0]>=key(add(day,-6)));
     out.push({day,k,a:k==='v'?(wk.length?wk[0][1]:p):p,b,ns,f});
     if(k!=='v')wk.push([key(day),p]);far=f.cur;p=b}
@@ -298,7 +302,7 @@ function draw(){
     if(E&&s.length){const[a,b]=ends(s);$('edge').innerHTML=`<dl class="edge"><dt>من أول ${ref(a)}</dt><dd class="q">${head(a)}</dd><dt>إلى آخر ${ref(b)}</dt><dd class="q">${tail(b)}</dd></dl>`}else $('edge').innerHTML='';
     const L=[];
     if(c.k==='v')L.push(['w','سمّع ورد الأسبوع كاملًا',s.length?'غيبًا على شيخ أو زميل، ثم راجع دفتر الأخطاء':'لا ورد سابق بعد، فاكتفِ بمراجعة البعيد']);
-    else{L.push(['n','القريب: آخر 10 صفحات',ns.length?`${ttl(ns)} (${pp(ns)})`:'يبدأ غدًا، بعد أول ورد',ns]);L.push(['w',c.k==='r'?'استرجع ورد اليوم':'احفظ ورد اليوم',c.k==='r'?'جرّبه غيبًا أولًا، ثم اقرأه نظرًا، ثم سمّعه مرتين':'استمع، ثم احفظ آية آية، ثم سمّعه 3 مرات بلا خطأ'])}
+    else{L.push(['n',`القريب: آخر ${nP(nearOf(S.pos))}`,ns.length?`${ttl(ns)} (${pp(ns)})`:'يبدأ غدًا، بعد أول ورد',ns]);L.push(['w',c.k==='r'?'استرجع ورد اليوم':'احفظ ورد اليوم',c.k==='r'?'جرّبه غيبًا أولًا، ثم اقرأه نظرًا، ثم سمّعه مرتين':'استمع، ثم احفظ آية آية، ثم سمّعه 3 مرات بلا خطأ'])}
     if(c.f.seg.length)L.push(['f',`البعيد: ${c.f.min<c.f.goal-.5?'كل محفوظك القديم':FAR[c.f.goal]+' من المحفوظ'}`,`${txt(c.f.seg)}. تختمه ${c.f.cyc===1?'كل يوم':c.f.cyc===2?'كل يومين':`كل ${c.f.cyc} ${c.f.cyc<=10?'أيام':'يومًا'}`} تقريبًا. سمّعه غيبًا، وافتح المصحف عند التعثر`,c.f.seg]);
     if(c.k!=='v')L.push(['p','صلِّ بورد اليوم','في السنن أو قيام الليل']);
     const ticks=S.t.d===key(c.day)?S.t.x:[];
@@ -342,7 +346,7 @@ function draw(){
   for(let s=S.m>114?114:S.m-1;s>=lo;s--)if(endOf[s]>S.pos)ph+=`<label>${name(s)}<select data-s="${s}"><option value="0">المعتاد (${pl(usual(s))})</option>${ST.filter(v=>v!==usual(s)).map(v=>`<option value="${v}" ${S.p[s]===v?'selected':''}>${pl(v)}</option>`).join('')}</select></label>`;
   $('per').innerHTML=ph;$('perbox').hidden=!ph;if(act){const e=$('per').querySelector(`[data-s="${act}"]`);if(e)e.focus()}
   let m=S.m;while(m>2&&S.pos>=endOf[m-1])m--;
-  $('s-m').value=m;$('s-o').value=S.o;$('s-r').value=S.r;$('s-n').value=S.n;$('s-v').value=S.v;
+  $('s-m').value=m;$('s-o').value=S.o;$('s-r').value=S.r;$('s-n').value=S.n;$('s-v').value=S.v;$('s-c').options[0].textContent=`تلقائي (${S.c?'حسب مقدار حفظك':'الآن '+nP(nearOf(S.pos))})`;$('s-c').value=S.c;
   const ms=[...new Set(plan.map(x=>mon(x.day)))];$('month').innerHTML='<option value="">انتقل إلى شهر</option>'+ms.map(x=>`<option>${x}</option>`).join('');
   off=0;drawWeek()}
 const chips=(k,s)=>`<span class="chip k ${k}">${ic(KI[k])}${KN[k]}</span>`+(s.length?`<span class="chip">${ic('book')}${pp(s)}</span>`:'');
@@ -383,7 +387,8 @@ $('prev').onclick=()=>{off=Math.max(0,off-7);drawWeek()};$('next').onclick=()=>{
 $('month').onchange=e=>{const i=plan.findIndex(x=>mon(x.day)===e.target.value);if(i>=0){off=i;drawWeek()}};
 const opts=[...Array(114)].map((_,i)=>`<option value="${115-i}">${name(115-i)}</option>`).join('');$('s-m').innerHTML=$('s-o').innerHTML=opts;
 $('s-r').innerHTML=$('s-n').innerHTML=ST.map(v=>`<option value="${v}">${pl(v)}</option>`).join('');
-$('s-v').innerHTML='<option value="0">تلقائي حسب محفوظك</option>'+Object.entries(FAR).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('s-v').onchange=e=>{S.v=+e.target.value;save();draw()};
+$('s-v').innerHTML='<option value="0">تلقائي حسب محفوظك</option>'+Object.entries(FAR).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('s-c').innerHTML='<option value="0"></option>'+Object.entries(NEAR).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('s-c').onchange=e=>{S.c=+e.target.value;save();draw()};
+$('s-v').onchange=e=>{S.v=+e.target.value;save();draw()};
 $('s-m').onchange=e=>{S.m=+e.target.value;S.pos=endOf[S.m];S.far=0;S.log=[];if(S.o>S.m)S.o=S.m;save();draw()};
 $('s-o').onchange=e=>{S.o=Math.min(+e.target.value,S.m);save();draw()};
 $('s-r').onchange=e=>{S.r=+e.target.value;save();draw()};$('s-n').onchange=e=>{S.n=+e.target.value;save();draw()};
@@ -407,7 +412,7 @@ $('b-save').onclick=()=>{const a=document.createElement('a');a.href=URL.createOb
 $('b-load').onclick=()=>$('b-file').click();
 $('b-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());
   const ok=Array.isArray(x.log)&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=T&&x.m>=2&&x.m<=115&&x.o>=2&&x.o<=x.m&&ST.includes(x.r)&&ST.includes(x.n);if(!ok)throw 0;
-  S={...base(),...x};if(!FAR[S.v])S.v=0;S.p=okPace(S.p);S.x=okDay(S.x);S.w=(Array.isArray(S.w)?S.w:[]).filter(x=>x&&typeof x.d==='string'&&typeof x.w==='string'&&okWeek(x.w)).map(x=>({d:x.d,w:x.w}));if(typeof S.go!=='string')S.go='';more=false;save();draw();$('b-msg').textContent='استُعيد تقدمك.'}catch{$('b-msg').textContent='هذا الملف ليس نسخة احتياطية صالحة، ولم يتغير شيء.'}$('g-msg').textContent=S.u?'':$('b-msg').textContent};
+  S={...base(),...x};if(!FAR[S.v])S.v=0;if(!NEAR[S.c])S.c=0;S.p=okPace(S.p);S.x=okDay(S.x);S.w=(Array.isArray(S.w)?S.w:[]).filter(x=>x&&typeof x.d==='string'&&typeof x.w==='string'&&okWeek(x.w)).map(x=>({d:x.d,w:x.w}));if(typeof S.go!=='string')S.go='';more=false;save();draw();$('b-msg').textContent='استُعيد تقدمك.'}catch{$('b-msg').textContent='هذا الملف ليس نسخة احتياطية صالحة، ولم يتغير شيء.'}$('g-msg').textContent=S.u?'':$('b-msg').textContent};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 let seen=key(new Date());addEventListener('visibilitychange',()=>{const k=key(new Date());if(!document.hidden&&k!==seen){seen=k;more=false;draw()}});
