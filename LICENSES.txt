@@ -2,3 +2,5 @@ Quran text: Tanzil Project, https://tanzil.net (Uthmani 1.1), CC BY 3.0. Opening
 QMH Old Madina font (madina.woff2): DigitalKhatt / quran-madina-html, SIL OFL 1.1.
 Noto Sans Arabic: The Noto Project Authors, SIL OFL 1.1.
 Logo and tile artwork (tulip.svg, tulip-*.png, tile-*.webp): made for this app with Higgsfield image generation, then redrawn or edited.
+Mushaf page (mushaf.json): Hafs text and line layout published by the King Fahd Glorious Quran Printing Complex, taken from quran.ws "quran-text" 0.1.0 (@quran.ws/text), CC BY 4.0. Changes: regrouped by page and line; words untouched.
+KFGQPC HAFS Uthmanic Script v3.0 (hafs.ttf): (c) King Fahd Glorious Quran Printing Complex. Free to use, copy and distribute; it may not be sold or modified. Shipped unmodified.
