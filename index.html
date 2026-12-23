@@ -151,7 +151,7 @@ for(let s=114;s>1;s--){for(let g=s0(s);g<=s1(s);g++){at[g]=Q.length;Q.push(g)}en
 const C=[0];Q.forEach((g,i)=>C.push(C[i]+w(g)));
 const T=Q.length,brk=i=>i>=T||pg[Q[i]]!==pg[Q[i-1]]||su[Q[i]]!==su[Q[i-1]];
 // ---- الحالة
-const base=()=>({m:115,o:115,r:2,n:1,v:0,p:{},pos:0,far:0,log:[],days:0,t:{d:'',x:[]},u:0});
+const base=()=>({m:115,o:115,r:2,n:1,v:0,p:{},x:null,pos:0,far:0,log:[],days:0,t:{d:'',x:[]},u:0});
 const KEY='hifz-plan-1';let S=base(),more=false,off=0;
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.log){S={...S,...x};S.u=S.u||1;S.p=S.p||{}}}catch{}
 // ---- التواريخ
@@ -167,10 +167,12 @@ const ST=[.5,1,1.5,2,3,4,5,6,8,10],usual=s=>endOf[s]<=endOf[S.o]?S.r:S.n,pace=s=
 let K=[0];const costs=()=>{K=[0];Q.forEach((g,i)=>K.push(K[i]+w(g)/pace(su[g])))};
 const setPace=(s,v)=>{if(!v||v===usual(s))delete S.p[s];else S.p[s]=v};
 const okPace=p=>Object.fromEntries(Object.entries(p&&typeof p==='object'?p:{}).filter(([s,v])=>endOf[s]>0&&ST.includes(v)));
-function cut(p,k){const lim=k==='r'?endOf[S.o]:T,t=1;if(K[lim]-K[p]<=t*1.35)return lim;
+// v: مقدار يوم بعينه، يحل محل المعتاد ومقدار السورة
+const boost=d=>S.x&&S.x.d===key(d)?S.x.v:0,okDay=x=>x&&typeof x.d==='string'&&ST.includes(x.v)?{d:x.d,v:x.v}:null;
+function cut(p,k,v){const K0=K,lim=k==='r'?endOf[S.o]:T,t=v||1;{const K=v?C:K0;if(K[lim]-K[p]<=t*1.35)return lim;
   let best=0,bd=9,any=p+1,ad=9;
   for(let i=p+1;i<=lim;i++){const x=K[i]-K[p],e=Math.abs(x-t);if(e<ad){ad=e;any=i}if(x>=t*.65&&x<=t*1.35&&brk(i)&&e<bd){bd=e;best=i}if(x>t*1.35)break}
-  return best||any}
+  return best||any}}
 const back=(p,n)=>{let i=p;const f=endOf[S.m];while(i>f&&C[p]-C[i]<n-.05)i--;while(i>f&&!brk(i))i--;return Math.min(i,p)};
 const FAR={10:'نصف جزء',20:'جزء',30:'جزء ونصف',40:'جزآن',604:'كل المحفوظ'};for(let j=3;j<30;j++)FAR[j*20]=j+(j<=10?' أجزاء':' جزءًا');// مقدار البعيد بالصفحات، و0 تلقائي
 function farOf(ns,cur){const goal=S.v||(C[ns]>=160?20:10),out=[];let sum=0,g=cur;
@@ -179,7 +181,7 @@ function farOf(ns,cur){const goal=S.v||(C[ns]>=160?20:10),out=[];let sum=0,g=cur
     if(sum>=goal-.1&&pg[g+1]!==pg[g])break}
   return{seg:out,cur:g,goal,min:Math.min(goal,sum),cyc:Math.max(1,Math.round(C[ns]/goal))}}
 function sim(p,far,day,wk){const out=[];wk=[...wk];
-  for(let i=0;i<4000&&p<T;i++,day=add(day,1)){const k=kind(p,day),b=k==='v'?p:cut(p,k),ns=back(p,10),f=farOf(ns,far);
+  for(let i=0;i<4000&&p<T;i++,day=add(day,1)){const k=kind(p,day),b=k==='v'?p:cut(p,k,boost(day)),ns=back(p,10),f=farOf(ns,far);
     wk=wk.filter(x=>x[0]>=key(add(day,-6)));
     out.push({day,k,a:k==='v'?(wk.length?wk[0][1]:p):p,b,ns,f});
     if(k!=='v')wk.push([key(day),p]);far=f.cur;p=b}
@@ -203,10 +205,10 @@ const star=[...Array(16)].map((_,i)=>{const r=i%2?38.3:50,a=(i*22.5-90)*Math.PI/
 $('map').style.setProperty('--star',`polygon(${star})`);
 let plan=[],cur=null;
 const pl=n=>({.5:'نصف صفحة',1.5:'صفحة ونصف'})[n]||nP(n);
-// سور ورد اليوم، ومقدار أكبرها نصيبًا
-const paceOf=()=>{if(!cur||cur.k==='v'||S.pos>=T)return null;const q={};for(let i=cur.a;i<cur.b;i++){const s=su[Q[i]];q[s]=(q[s]||0)+w(Q[i])}
-  const l=Object.keys(q).map(Number).sort((a,b)=>b-a);return{l,v:pace(l.reduce((a,b)=>q[b]>q[a]?b:a))}};
-const step=d=>{const c=paceOf();if(!c)return;const v=ST[ST.indexOf(c.v)+d];if(!v)return;c.l.forEach(s=>setPace(s,v));save();draw()};
+// المقدار المعتاد لورد اليوم: مقدار أكبر سوره نصيبًا، قبل زيادة اليوم أو إنقاصه
+const paceOf=()=>{if(!cur||cur.k==='v'||S.pos>=T)return null;const q={},e=cut(cur.a,cur.k);for(let i=cur.a;i<e;i++){const s=su[Q[i]];q[s]=(q[s]||0)+w(Q[i])}
+  const u=pace(+Object.keys(q).reduce((a,b)=>q[b]>q[a]?b:a));return{u,v:boost(cur.day)||u}};
+const step=d=>{const c=paceOf();if(!c)return;const v=ST[ST.indexOf(c.v)+d];if(!v)return;S.x=v===c.u?null:{d:key(cur.day),v};save();draw()};
 const week=()=>S.log.filter(x=>x.k!=='v').map(x=>[x.d,x.a]);
 function draw(){
   document.body.classList.toggle('fresh',!S.u);costs();
@@ -214,7 +216,7 @@ function draw(){
   const [ly,lm,ld]=ahead?last.d.split('-').map(Number):[];const start=ahead?new Date(ly,lm-1,ld+1):now;
   plan=sim(S.pos,S.far,start,week());cur=plan[0]||null;
   // اليوم
-  const ps=paceOf();$('pace').hidden=!ps;if(ps){$('p-v').textContent=pl(ps.v)+' في اليوم';$('p-s').textContent=(ps.l.length>1?'لسور هذا الورد: ':'لسورة ')+ps.l.map(name).join('، ');$('p-dn').disabled=ps.v<=ST[0];$('p-up').disabled=ps.v>=ST[ST.length-1]}
+  const ps=isDone?null:paceOf();$('pace').hidden=!ps;if(ps){$('p-v').textContent='ورد اليوم: '+pl(ps.v);$('p-s').textContent=ps.v===ps.u?'زده إن وجدت طاقة، وأنقصه إن ضاق يومك':`لهذا اليوم فقط، والمعتاد ${pl(ps.u)}`;$('p-dn').disabled=ps.v<=ST[0];$('p-up').disabled=ps.v>=ST[ST.length-1]}
   $('done').hidden=isDone||fin;$('more').hidden=!isDone||fin;$('undo').hidden=!S.log.length;
   if(fin){$('date').textContent=long(now);$('main').textContent='أتممت حفظ القرآن';$('pages').textContent='بارك الله لك فيه. داوم على مراجعة جزء كل يوم.';$('tasks').innerHTML='';$('mus').innerHTML='';$('edge').innerHTML=''}
   else{const c=cur,s=segs(c.a,c.b),ns=segs(c.ns,S.pos);
@@ -315,7 +317,7 @@ $('b-save').onclick=()=>{const a=document.createElement('a');a.href=URL.createOb
 $('b-load').onclick=()=>$('b-file').click();
 $('b-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());
   const ok=Array.isArray(x.log)&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=T&&x.m>=2&&x.m<=115&&x.o>=2&&x.o<=x.m&&x.r>0&&x.r<=4&&x.n>0&&x.n<=2;if(!ok)throw 0;
-  S={...base(),...x};if(!FAR[S.v])S.v=0;S.p=okPace(S.p);more=false;save();draw();$('b-msg').textContent='استُعيد تقدمك.'}catch{$('b-msg').textContent='هذا الملف ليس نسخة احتياطية صالحة، ولم يتغير شيء.'}$('g-msg').textContent=S.u?'':$('b-msg').textContent};
+  S={...base(),...x};if(!FAR[S.v])S.v=0;S.p=okPace(S.p);S.x=okDay(S.x);more=false;save();draw();$('b-msg').textContent='استُعيد تقدمك.'}catch{$('b-msg').textContent='هذا الملف ليس نسخة احتياطية صالحة، ولم يتغير شيء.'}$('g-msg').textContent=S.u?'':$('b-msg').textContent};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 let seen=key(new Date());addEventListener('visibilitychange',()=>{const k=key(new Date());if(!document.hidden&&k!==seen){seen=k;more=false;draw()}});
