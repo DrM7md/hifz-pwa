@@ -64,9 +64,12 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #pace{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;text-align:center;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:6px}
 #pace button{border:0;background:var(--sunk);color:var(--teal);padding:0;min-height:48px;border-radius:10px}#pace small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
 .link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1px solid var(--line);border-radius:12px;margin-top:12px;text-decoration:none;font-weight:700;color:var(--teal)}
-#tasks{list-style:none;padding:0;margin:-8px 0 -10px}#tasks li+li{border-top:1px solid var(--line)}
-#tasks label{display:grid;grid-template-columns:42px minmax(0,1fr) 28px;gap:13px;padding:14px 0;cursor:pointer}
-.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--teal)}
+#todo h2{margin-bottom:4px}#t-c:empty{display:none}#tasks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}#tasks li{position:relative;border:1px solid var(--line);border-radius:16px;padding:0 13px}#tasks .edge{margin:0 0 12px}#tasks .link{margin:0 0 14px}
+#tasks .cur{border:2px solid var(--teal);padding:0 12px;margin-top:9px;background:light-dark(#f5fbfa,#12302f)}#tasks .cur::before{content:attr(data-tag);position:absolute;top:-14px;inset-inline-start:14px;background:var(--tile);color:#fff;font-size:13px;font-weight:700;line-height:1.6;border-radius:8px;padding:2px 11px}#tasks .cur .ico{background:var(--tile);color:#fff}
+#tasks li:has(:checked):not(.cur){background:var(--sunk);border-color:transparent}#tasks li:has(:checked) :is(.s,.q,.edge,.link){display:none}
+#tasks .tm{display:flex;align-items:center;gap:6px;color:var(--teal);font-size:14px;font-weight:700}#tasks .tm svg{width:17px;height:17px}#acts.rdy{border-color:var(--btn)}
+#tasks label{display:grid;grid-template-columns:38px minmax(0,1fr) 28px;gap:12px;padding:15px 0 12px;cursor:pointer}
+.ico{width:38px;height:38px;font-size:19px;font-weight:700;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--teal)}
 #tasks b{display:block;line-height:1.5}#tasks .s{display:block;color:var(--soft);font-size:15px}#tasks .q{display:block;font-size:22px;line-height:1.9;color:var(--ink)}
 .q small{font:14px "Noto Sans Arabic",Tahoma,sans-serif;color:var(--soft);word-spacing:0}
 #tasks input{appearance:none;width:28px;height:28px;margin:7px 0 0;border:2px solid light-dark(#8fb0ad,#4f787a);border-radius:9px;display:grid;place-items:center;cursor:pointer;transition:background .15s}
@@ -75,7 +78,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #acts{position:sticky;z-index:3;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--lift)}
 #acts button{min-height:50px}#acts #done{flex:1;background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;font-size:17px}#acts #more{flex:1;font-weight:700;color:var(--teal)}
 #sync{display:flex;gap:7px;align-items:center;justify-content:center;font-size:14px;color:var(--soft)}
-@media(min-width:900px){#today{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#today>#acts,#today>#sync{grid-column:1/-1}#today:has(#tasks:empty){grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){#today{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}#today>#acts,#today>#sync{grid-column:1/-1}#today:has(#tasks:empty){grid-template-columns:minmax(0,1fr)}}
 
 /* الجدول */
 #nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}#nav button{padding:0}#nav #month{text-align:center;padding-inline:40px}
@@ -103,7 +106,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #how .card ol,#how .card ul{padding:0;list-style:none;display:grid;gap:13px;counter-reset:n}#how li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px}
 #how ol li::before{counter-increment:n;content:counter(n);width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--sunk);color:var(--teal);font-weight:700;font-size:15px}#how ul li::before{content:"";width:9px;height:9px;margin:10px auto 0;background:var(--red);transform:rotate(45deg);border-radius:2px}
 #how h2+.hint{margin:-10px 0 14px;padding-inline-start:32px}
-@media(min-width:900px){#how{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(min-width:900px){#how{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#how .wide{grid-column:1/-1}}
 
 /* الإعدادات والبداية */
 .f{display:grid;gap:16px}.f label{display:grid;gap:6px;font-weight:700;font-size:15px}.f label small{font-weight:400;font-size:14px;color:var(--soft)}
@@ -164,9 +167,9 @@ nav a span{display:grid;place-items:center;width:52px;height:30px;border-radius:
 <button id="g-go">ابدأ الخطة</button><button type="button" id="g-load"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>لدي نسخة احتياطية</button><span id="g-msg" class="hint" role="status"></span>
 </form></section>
 <div data-v="today"><header class="hero" id="top"><div class="brand"><img src="tulip.svg" alt=""><div><h1>خطة حفظ القرآن</h1><p id="sum"></p></div></div><div id="tot"><i></i></div><div id="strip" aria-label="متابعة هذا الأسبوع"></div></header>
-<div class="page" id="today"><section class="card"><div id="date"></div><h2 id="main" style="display:block"></h2><div id="pages" class="chips"></div><div id="edge"></div>
-<div id="pace" role="group" aria-label="مقدار الورد" hidden><button id="p-dn" aria-label="أنقص المقدار"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><span aria-live="polite"><b id="p-v"></b><small id="p-s"></small></span><button id="p-up" aria-label="زد المقدار"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div><div id="mus"></div></section>
-<section class="card" id="todo"><ul id="tasks"></ul></section>
+<div class="page" id="today"><section class="card"><div id="date"></div><h2 id="main" style="display:block"></h2><div id="pages" class="chips"></div>
+<div id="pace" role="group" aria-label="مقدار الورد" hidden><button id="p-dn" aria-label="أنقص المقدار"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><span aria-live="polite"><b id="p-v"></b><small id="p-s"></small></span><button id="p-up" aria-label="زد المقدار"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></section>
+<section class="card" id="todo"><h2 id="t-h"></h2><p id="t-c" class="hint" role="status"></p><ul id="tasks"></ul></section>
 <div id="acts"><button id="done" disabled><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>أتممت ورد اليوم</button><button id="more" hidden>ابدأ الورد التالي الآن</button><button id="undo" hidden><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg>تراجع</button></div>
 <p id="sync" role="status">جارٍ تحميل تقدمك…</p></div></div>
 <div data-v="days" hidden><header class="hero"><div class="brand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><div><h1>جدول الأيام القادمة</h1><p>يُحسب من جديد كلما سجّلت وردًا</p></div></div></header>
@@ -179,6 +182,7 @@ nav a span{display:grid;place-items:center;width:52px;height:30px;border-radius:
 <section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>متى تُتم كل سورة</h2><div id="miles"></div></section></div></div>
 <div data-v="method" hidden><header class="hero"><div class="brand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-guide"/></svg></span><div><h1>طريقة الحفظ</h1><p>كيف تحفظ الصفحة وتثبّتها</p></div></div></header>
 <div class="page" id="how">
+<section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>من أين تبدأ يومك؟</h2><ol><li>القريب أولًا: أسرع ما يُنسى، فثبّته قبل أن تضيف إليه.</li><li>ثم ورد اليوم، استرجاعًا أو حفظًا جديدًا: أثقل الخطوات، فاجعله في أعلى تركيزك.</li><li>ثم البعيد: أخفها، ويمكنك تأجيله إلى المساء أو تقسيمه على الصلوات.</li><li>ثم صلِّ بورد اليوم في السنن أو قيام الليل.</li></ol><p class="hint" style="margin-top:14px">إن كنت متعبًا فابدأ بورد اليوم وأنت نشيط. وإن ضاق يومك فقدّم القريب، ثم ما تيسر من البعيد.</p></section>
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-new"/></svg>الصفحة الجديدة</h2><p class="hint">30 إلى 40 دقيقة</p><ol><li>استمع إليها من قارئ متقن مرتين، ثم اقرأها نظرًا 5 مرات.</li><li>احفظ آية آية، واربط كل آية بما قبلها.</li><li>سمّع الصفحة كاملة غيبًا 3 مرات بلا خطأ.</li><li>صلِّ بها في اليوم نفسه، وسمّعها صباح الغد قبل أي جديد.</li></ol></section>
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>الصفحة المنسية</h2><p class="hint">نحو 10 دقائق</p><ol><li>جرّب تسميعها غيبًا أولًا، لتعرف ما بقي منها.</li><li>اقرأها نظرًا 3 مرات، وركّز على مواضع التعثر.</li><li>سمّعها مرتين بلا خطأ. إن لم تستقم فعاملها كصفحة جديدة.</li></ol></section>
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>ما يحمي حفظك</h2><ul><li>مصحف واحد بطبعة واحدة لا تغيّرها.</li><li>شيخ أو زميل يسمّع لك مرتين في الأسبوع على الأقل.</li><li>وقت ثابت، وأفضله بعد الفجر.</li><li>دفتر للأخطاء والمتشابهات، تراجعه كل أسبوع.</li></ul></section>
@@ -271,6 +275,7 @@ let E=null;
 const head=g=>E[g-1][0]+(E[g-1][1]?' …':''),tail=g=>E[g-1][1]?'… '+E[g-1][1]:E[g-1][0];
 const ends=l=>[l[0][0],l[l.length-1][1]],ref=g=>`${name(su[g])} ${g-s0(su[g])+1}`;
 const mini=l=>{if(!E||!l.length)return'';const[a,b]=ends(l);return`<span class="q">من: ${head(a)}</span><span class="q">إلى: ${tail(b)}</span>`.replace(/(من|إلى): /g,'<small>$1</small> ')};
+const mn=n=>n+(n<=10?' دقائق':' دقيقة');
 const ttl=l=>l.length>4?`من ${ref(l[0][0])} إلى ${ref(l[l.length-1][1])}`:txt(l);
 const KN={r:'استرجاع',n:'حفظ جديد',v:'تسميع الأسبوع',o:'راحة'};
 // ---- الرسم
@@ -283,6 +288,10 @@ const paceOf=()=>{if(!cur||cur.k==='v'||S.pos>=T)return null;const q={},e=cut(cu
   const u=pace(+Object.keys(q).reduce((a,b)=>q[b]>q[a]?b:a));return{u,v:boost(cur.day)||u}};
 const step=d=>{const c=paceOf();if(!c)return;const v=ST[ST.indexOf(c.v)+d];if(!v)return;S.x=v===c.u?null:{d:key(cur.day),v};save();draw()};
 const week=()=>S.log.filter(x=>x.k!=='v').map(x=>[x.d,x.a]);
+// يبرز الخطوة الحالية: أول خطوة لم تُنجز
+function mark(off){const l=[...$('tasks').children],k=l.map(x=>x.querySelector('input').checked),i=off?-1:k.indexOf(false),n=k.filter(Boolean).length;
+  l.forEach((x,j)=>{x.classList.toggle('cur',j===i);x.dataset.tag=n?'التالي':'ابدأ هنا'});
+  $('t-h').textContent=off?'خطوات الورد التالي':'خطوات اليوم بالترتيب';$('t-c').textContent=off?'':i<0?'أتممتها كلها. اضغط «أتممت ورد اليوم»':n?`أنجزت ${n} من ${l.length}`:'';$('acts').classList.toggle('rdy',!off&&i<0)}
 function draw(){
   document.body.classList.toggle('fresh',!S.u);costs();
   const now=new Date(),today=key(now),last=S.log[S.log.length-1],fin=S.pos>=T,ahead=!!last&&last.d>=today,isDone=ahead&&!more;
@@ -291,23 +300,25 @@ function draw(){
   // اليوم
   const ps=isDone||rest?null:paceOf();$('pace').hidden=!ps;if(ps){$('p-v').textContent='ورد اليوم: '+pl(ps.v);$('p-s').textContent=ps.v===ps.u?'زده أو أنقصه لهذا اليوم':`لهذا اليوم فقط، والمعتاد ${pl(ps.u)}`;$('p-dn').disabled=ps.v<=ST[0];$('p-up').disabled=ps.v>=ST[ST.length-1]}
   $('done').hidden=isDone||rest||fin;$('more').hidden=!(isDone||rest)||fin;$('undo').hidden=!S.log.length&&S.go!==today;
-  if(fin){$('date').textContent=long(now);$('main').textContent='أتممت حفظ القرآن';$('pages').textContent='بارك الله لك فيه. داوم على مراجعة جزء كل يوم.';$('tasks').innerHTML='';$('mus').innerHTML='';$('edge').innerHTML=''}
-  else if(rest){const c=cur,s=c?segs(c.a,c.b):[];$('date').textContent=long(now);$('main').textContent='يوم راحة';$('mus').innerHTML=$('tasks').innerHTML=$('edge').innerHTML='';
+  if(fin){$('date').textContent=long(now);$('main').textContent='أتممت حفظ القرآن';$('pages').textContent='بارك الله لك فيه. داوم على مراجعة جزء كل يوم.';$('tasks').innerHTML=''}
+  else if(rest){const c=cur,s=c?segs(c.a,c.b):[];$('date').textContent=long(now);$('main').textContent='يوم راحة';$('tasks').innerHTML='';
     $('pages').innerHTML=c?`<p class="hint">لا ورد عليك اليوم. التالي ${wd(c.day)}: ${s.length?ttl(s):'مراجعة'}.</p>`:''}
   else{const c=cur,s=segs(c.a,c.b),ns=segs(c.ns,S.pos);
     $('date').textContent=(isDone?'أتممت ورد اليوم. التالي: ':'')+long(c.day);
     $('main').textContent=s.length?ttl(s):'يوم مراجعة';
-    const mins=c.k==='v'?0:(C[c.b]-C[c.a])*(c.k==='r'?10:35),tot=Math.round((mins+(c.k==='v'?(C[c.b]-C[c.a])*2:(C[S.pos]-C[c.ns])*1.7)+c.f.min*1.7)/5)*5;
-    $('pages').innerHTML=chips(c.k,s)+`<span class="chip">${ic('clock')}نحو ${tot} دقيقة مع المراجعة</span>`;
-    if(E&&s.length){const[a,b]=ends(s);$('edge').innerHTML=`<dl class="edge"><dt>من أول ${ref(a)}</dt><dd class="q">${head(a)}</dd><dt>إلى آخر ${ref(b)}</dt><dd class="q">${tail(b)}</dd></dl>`}else $('edge').innerHTML='';
+    const m5=x=>Math.max(5,Math.round(x/5)*5),near=C[S.pos]-C[c.ns],tm={n:c.k!=='v'&&ns.length?m5(near*1.7):0,w:s.length?m5((C[c.b]-C[c.a])*(c.k==='r'?10:c.k==='n'?35:2)):0,f:c.f.seg.length?m5(c.f.min*1.7):0},tot=tm.n+tm.w+tm.f;
+    $('pages').innerHTML=chips(c.k,s)+`<span class="chip">${ic('clock')}نحو ${mn(tot)} مع المراجعة</span>`;
+    let det='';if(E&&s.length){const[a,b]=ends(s);det=`<dl class="edge"><dt>من أول ${ref(a)}</dt><dd class="q">${head(a)}</dd><dt>إلى آخر ${ref(b)}</dt><dd class="q">${tail(b)}</dd></dl>`}
+    if(s.length)det+=`<a class="link" href="https://quran.com/page/${pg[Q[c.a]]}" target="_blank" rel="noopener">${ic('ext')}افتح الصفحة ${pg[Q[c.a]]} في المصحف</a>`;
     const L=[];
-    if(c.k==='v')L.push(['w','سمّع ورد الأسبوع كاملًا',s.length?'غيبًا على شيخ أو زميل، ثم راجع دفتر الأخطاء':'لا ورد سابق بعد، فاكتفِ بمراجعة البعيد']);
-    else{L.push(['n',`القريب: آخر ${nP(nearOf(S.pos))}`,ns.length?`${ttl(ns)} (${pp(ns)})`:'يبدأ غدًا، بعد أول ورد',ns]);L.push(['w',c.k==='r'?'استرجع ورد اليوم':'احفظ ورد اليوم',c.k==='r'?'جرّبه غيبًا أولًا، ثم اقرأه نظرًا، ثم سمّعه مرتين':'استمع، ثم احفظ آية آية، ثم سمّعه 3 مرات بلا خطأ'])}
-    if(c.f.seg.length)L.push(['f',`البعيد: ${c.f.min<c.f.goal-.5?'كل محفوظك القديم':FAR[c.f.goal]+' من المحفوظ'}`,`${txt(c.f.seg)}. تختمه ${c.f.cyc===1?'كل يوم':c.f.cyc===2?'كل يومين':`كل ${c.f.cyc} ${c.f.cyc<=10?'أيام':'يومًا'}`} تقريبًا. سمّعه غيبًا، وافتح المصحف عند التعثر`,c.f.seg]);
-    if(c.k!=='v')L.push(['p','صلِّ بورد اليوم','في السنن أو قيام الليل']);
+    if(c.k==='v')L.push(['w','سمّع ورد الأسبوع كاملًا',s.length?'غيبًا على شيخ أو زميل، ثم راجع دفتر الأخطاء.':'لا ورد سابق بعد، فاكتفِ بمراجعة البعيد.']);
+    else{if(ns.length)L.push(['n',`القريب: آخر ${nP(nearOf(S.pos))}`,`${ttl(ns)} (${pp(ns)}). سمّعه غيبًا قبل أي شيء، فهو أسرع ما يُنسى.`,ns]);
+      L.push(['w',(c.k==='r'?'الاسترجاع: ':'الحفظ الجديد: ')+ttl(s),c.k==='r'?'جرّبه غيبًا أولًا، ثم اقرأه نظرًا، ثم سمّعه مرتين بلا خطأ.':'استمع، ثم احفظ آية آية، ثم سمّعه 3 مرات بلا خطأ.'])}
+    if(c.f.seg.length)L.push(['f',`البعيد: ${c.f.min<c.f.goal-.5?'كل محفوظك القديم':FAR[c.f.goal]+' من المحفوظ'}`,`${txt(c.f.seg)}. سمّعه غيبًا، وافتح المصحف عند التعثر. يمكنك تأجيله إلى آخر اليوم. تختمه ${c.f.cyc===1?'كل يوم':c.f.cyc===2?'كل يومين':`كل ${c.f.cyc} ${c.f.cyc<=10?'أيام':'يومًا'}`} تقريبًا.`,c.f.seg]);
+    if(c.k!=='v')L.push(['p','صلِّ بورد اليوم','في السنن أو قيام الليل، ليثبت.']);
     const ticks=S.t.d===key(c.day)?S.t.x:[];
-    $('tasks').innerHTML=L.map(x=>`<li><label><span class="ico">${ic({n:'near',f:'far',p:'pray',w:KI[c.k]}[x[0]])}</span><span><b>${x[1]}</b><span class="s">${x[2]}</span>${mini(x[3]||[])}</span><input type="checkbox" id="t-${x[0]}" ${ticks.includes(x[0])?'checked':''} ${isDone?'disabled':''}></label></li>`).join('');
-    $('mus').innerHTML=s.length?`<a class="link" href="https://quran.com/page/${pg[Q[c.a]]}" target="_blank" rel="noopener">${ic('ext')}افتح الصفحة ${pg[Q[c.a]]} في المصحف</a>`:''}
+    $('tasks').innerHTML=L.map((x,i)=>`<li><label><span class="ico">${i+1}</span><span><b>${x[1]}</b>${tm[x[0]]?`<span class="tm">${ic({n:'near',f:'far',w:KI[c.k]}[x[0]])}نحو ${mn(tm[x[0]])}</span>`:''}<span class="s">${x[2]}</span>${x[0]==='w'?'':mini(x[3]||[])}</span><input type="checkbox" id="t-${x[0]}" ${ticks.includes(x[0])?'checked':''} ${isDone?'disabled':''}></label>${x[0]==='w'?det:''}</li>`).join('');mark(isDone);
+    }
   $('todo').hidden=!$('tasks').innerHTML;
   // النجوم
   const tot=Array(31).fill(0),got=Array(31).fill(0);for(let g=1;g<=N;g++){tot[jz[g]]+=w(g);if(at[g]===undefined?S.pos>0:at[g]<S.pos)got[jz[g]]+=w(g)}
@@ -372,7 +383,7 @@ async function link(){const timer=setTimeout(()=>{$('done').disabled=false;say('
       ()=>{clearTimeout(timer);cloud=null;ready=false;open(true)})
   }catch{clearTimeout(timer);cloud=null;open(true)}}
 // ---- الأحداث
-$('tasks').addEventListener('change',e=>{const d=key(cur.day),x=[...$('tasks').querySelectorAll('input:checked')].map(i=>i.id.slice(2));S.t={d,x};save()});
+$('tasks').addEventListener('change',e=>{const d=key(cur.day),x=[...$('tasks').querySelectorAll('input:checked')].map(i=>i.id.slice(2));S.t={d,x};mark();save()});
 $('p-up').onclick=()=>step(1);$('p-dn').onclick=()=>step(-1);
 $('per').addEventListener('change',e=>{setPace(+e.target.dataset.s,+e.target.value);save();draw()});
 // ---- أيام الأسبوع
