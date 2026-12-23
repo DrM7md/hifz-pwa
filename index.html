@@ -43,6 +43,7 @@ button,select{font:inherit;min-height:44px;border-radius:8px}button{cursor:point
 #acts #done{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;flex:1 1 200px}#acts button:disabled{opacity:.55;cursor:wait}
 .edge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:baseline;margin:12px 0 0;background:var(--pale);border-radius:10px;padding:8px 16px}.edge dt{color:var(--soft);font-size:15px}.edge dd{margin:0}.edge .q{font-size:28px}
 #day label span .q,#week .q{font-size:22px;line-height:1.9;display:block}
+#pace{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:10px;align-items:center;text-align:center;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:6px}#pace button{border:0;background:var(--pale);color:inherit;font-size:24px;line-height:1}#pace button:disabled{opacity:.35;cursor:default}#pace small{display:block;color:var(--soft);font-size:14px;line-height:1.5}
 #sync{font-size:14px;color:var(--soft);margin-top:12px}
 #map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px}
 #map div{text-align:center;font-size:14px;line-height:1.3}#map i{display:block;width:min(100%,58px);aspect-ratio:1;margin:0 auto 3px;background:linear-gradient(to top,#fff var(--p),var(--c) var(--p));clip-path:var(--star)}
@@ -67,7 +68,7 @@ button,select{font:inherit;min-height:44px;border-radius:8px}button{cursor:point
 <div data-v="today"><section class="band" id="top">
 <header><h1>خطة حفظ القرآن</h1><p id="sum"></p><div id="tot"><i></i></div></header>
 <div id="strip" aria-label="متابعة هذا الأسبوع"></div>
-<div id="day"><div class="d" id="date"></div><h2 id="main"></h2><p id="pages"></p><div id="edge"></div><p id="mus"></p><ul id="tasks"></ul>
+<div id="day"><div class="d" id="date"></div><h2 id="main"></h2><p id="pages"></p><div id="pace" role="group" aria-label="مقدار الورد" hidden><button id="p-dn" aria-label="أنقص المقدار">−</button><span aria-live="polite"><b id="p-v"></b><small id="p-s"></small></span><button id="p-up" aria-label="زد المقدار">+</button></div><div id="edge"></div><p id="mus"></p><ul id="tasks"></ul>
 <div id="acts"><button id="done" disabled>أتممت ورد اليوم</button><button id="more" hidden>ابدأ الورد التالي الآن</button><button id="undo" hidden>تراجع</button></div><p id="sync" role="status">جارٍ تحميل تقدمك…</p></div>
 </section></div>
 <div data-v="days" hidden><style>
@@ -108,7 +109,8 @@ button,select{font:inherit;min-height:44px;border-radius:8px}button{cursor:point
 <div><h3>إذا ضاق يومك</h3><ul><li>اترك الجديد ولا تترك المراجعة.</li><li>إن فاتك يوم فلا تضاعف الورد. لا تضغط زر الإتمام، وستنزاح المواعيد وحدها.</li><li>إن كثرت أخطاؤك في القريب، فأوقف الجديد 3 أيام وراجع فقط.</li></ul></div>
 </div></section></div>
 <div data-v="options" hidden><style>
-#set{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 28px;align-items:end}#set label{display:grid;gap:6px;font-weight:500}#set select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;font-size:16px}#bk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}#bk button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 18px}#src{margin-top:8px;color:var(--soft)}#note{margin-top:18px;color:var(--soft);max-width:70ch}
+#set{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 28px;align-items:end}#set label{display:grid;gap:6px;font-weight:500}#set select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;font-size:16px}#bk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}#bk button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 18px}#src{margin-top:8px;color:var(--soft)}#perbox{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:6px 16px}#perbox summary{cursor:pointer;font-weight:700;padding:8px 0}#perbox p{color:var(--soft)}#per{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 28px;margin:12px 0}#per label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;align-items:center}#per select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;font-size:16px}
+#note{margin-top:18px;color:var(--soft);max-width:70ch}
 </style>
 <section class="band"><h2>عدّل الخطة على وقتك</h2><div id="set">
 <label>أتقنتُ من الناس إلى سورة<select id="s-m"></select></label>
@@ -116,7 +118,7 @@ button,select{font:inherit;min-height:44px;border-radius:8px}button{cursor:point
 <label>الاسترجاع في اليوم<select id="s-r"><option value="1">صفحة واحدة</option><option value="2">صفحتان</option><option value="3">3 صفحات</option><option value="4">4 صفحات</option></select></label>
 <label>الحفظ الجديد في اليوم<select id="s-n"><option value="0.5">نصف صفحة</option><option value="1">صفحة واحدة</option><option value="1.5">صفحة ونصف</option><option value="2">صفحتان</option></select></label>
 <label>مراجعة البعيد في اليوم<select id="s-v"></select></label>
-</div><p id="note">الاسترجاع 6 أيام والجمعة للتسميع. الحفظ الجديد من الأحد إلى الخميس، والجمعة والسبت للمراجعة. تغيير السورة المتقنة ينقل موضعك في الخطة إليها. الدقائق المذكورة تقديرية. مراجعة البعيد التلقائية نصف جزء، ثم جزء إذا بلغ محفوظك 160 صفحة.</p><div id="bk"><button id="b-save">احفظ نسخة احتياطية</button><button id="b-load">استعد نسخة</button><input id="b-file" type="file" accept=".json,application/json" hidden><span id="b-msg" role="status"></span></div><p>تقدمك محفوظ على هذا الجهاز وحده. احفظ نسخة كل فترة، لأن مسح بيانات المتصفح يحذفه.</p><p id="src">أوائل الآيات وأواخرها من نص <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> بالرسم العثماني، إصدار 1.1.</p></section></div>
+</div><details id="perbox"><summary>مقدار خاص لكل سورة</summary><p>زد المقدار في السور السهلة وأنقصه في الصعبة. ما لم تحدده يبقى على المقدار المعتاد.</p><div id="per"></div></details><p id="note">الاسترجاع 6 أيام والجمعة للتسميع. الحفظ الجديد من الأحد إلى الخميس، والجمعة والسبت للمراجعة. تغيير السورة المتقنة ينقل موضعك في الخطة إليها. الدقائق المذكورة تقديرية. مراجعة البعيد التلقائية نصف جزء، ثم جزء إذا بلغ محفوظك 160 صفحة.</p><div id="bk"><button id="b-save">احفظ نسخة احتياطية</button><button id="b-load">استعد نسخة</button><input id="b-file" type="file" accept=".json,application/json" hidden><span id="b-msg" role="status"></span></div><p>تقدمك محفوظ على هذا الجهاز وحده. احفظ نسخة كل فترة، لأن مسح بيانات المتصفح يحذفه.</p><p id="src">أوائل الآيات وأواخرها من نص <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> بالرسم العثماني، إصدار 1.1.</p></section></div>
 </main>
 <style>
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px;margin:auto}
@@ -149,9 +151,9 @@ for(let s=114;s>1;s--){for(let g=s0(s);g<=s1(s);g++){at[g]=Q.length;Q.push(g)}en
 const C=[0];Q.forEach((g,i)=>C.push(C[i]+w(g)));
 const T=Q.length,brk=i=>i>=T||pg[Q[i]]!==pg[Q[i-1]]||su[Q[i]]!==su[Q[i-1]];
 // ---- الحالة
-const base=()=>({m:115,o:115,r:2,n:1,v:0,pos:0,far:0,log:[],days:0,t:{d:'',x:[]},u:0});
+const base=()=>({m:115,o:115,r:2,n:1,v:0,p:{},pos:0,far:0,log:[],days:0,t:{d:'',x:[]},u:0});
 const KEY='hifz-plan-1';let S=base(),more=false,off=0;
-try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.log){S={...S,...x};S.u=S.u||1}}catch{}
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.log){S={...S,...x};S.u=S.u||1;S.p=S.p||{}}}catch{}
 // ---- التواريخ
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
@@ -160,9 +162,14 @@ const long=F({weekday:'long',day:'numeric',month:'long',year:'numeric'}),short=F
 // ---- الحساب
 const phase=p=>p>=T?'z':p<endOf[S.o]?'r':'n';
 const kind=(p,d)=>{const k=phase(p),y=d.getDay();return p===0?k:k==='z'||y===5||(k==='n'&&y===6)?'v':k};
-function cut(p,k){const lim=k==='r'?endOf[S.o]:T,t=k==='r'?S.r:S.n;if(C[lim]-C[p]<=t*1.35)return lim;
+// لكل سورة مقدارها إن حُدد في S.p، وإلا فالمقدار المعتاد. K يجمع نصيب كل آية من ورد يوم كامل (1)
+const ST=[.5,1,1.5,2,3,4,5,6,8,10],usual=s=>endOf[s]<=endOf[S.o]?S.r:S.n,pace=s=>S.p[s]||usual(s);
+let K=[0];const costs=()=>{K=[0];Q.forEach((g,i)=>K.push(K[i]+w(g)/pace(su[g])))};
+const setPace=(s,v)=>{if(!v||v===usual(s))delete S.p[s];else S.p[s]=v};
+const okPace=p=>Object.fromEntries(Object.entries(p&&typeof p==='object'?p:{}).filter(([s,v])=>endOf[s]>0&&ST.includes(v)));
+function cut(p,k){const lim=k==='r'?endOf[S.o]:T,t=1;if(K[lim]-K[p]<=t*1.35)return lim;
   let best=0,bd=9,any=p+1,ad=9;
-  for(let i=p+1;i<=lim;i++){const x=C[i]-C[p],e=Math.abs(x-t);if(e<ad){ad=e;any=i}if(x>=t*.65&&x<=t*1.35&&brk(i)&&e<bd){bd=e;best=i}if(x>t*1.35)break}
+  for(let i=p+1;i<=lim;i++){const x=K[i]-K[p],e=Math.abs(x-t);if(e<ad){ad=e;any=i}if(x>=t*.65&&x<=t*1.35&&brk(i)&&e<bd){bd=e;best=i}if(x>t*1.35)break}
   return best||any}
 const back=(p,n)=>{let i=p;const f=endOf[S.m];while(i>f&&C[p]-C[i]<n-.05)i--;while(i>f&&!brk(i))i--;return Math.min(i,p)};
 const FAR={10:'نصف جزء',20:'جزء',30:'جزء ونصف',40:'جزآن',604:'كل المحفوظ'};for(let j=3;j<30;j++)FAR[j*20]=j+(j<=10?' أجزاء':' جزءًا');// مقدار البعيد بالصفحات، و0 تلقائي
@@ -195,13 +202,19 @@ const KN={r:'استرجاع',n:'حفظ جديد',v:'تسميع الأسبوع'};
 const star=[...Array(16)].map((_,i)=>{const r=i%2?38.3:50,a=(i*22.5-90)*Math.PI/180;return(50+r*Math.cos(a)).toFixed(1)+'% '+(50+r*Math.sin(a)).toFixed(1)+'%'}).join(',');
 $('map').style.setProperty('--star',`polygon(${star})`);
 let plan=[],cur=null;
+const pl=n=>({.5:'نصف صفحة',1.5:'صفحة ونصف'})[n]||nP(n);
+// سور ورد اليوم، ومقدار أكبرها نصيبًا
+const paceOf=()=>{if(!cur||cur.k==='v'||S.pos>=T)return null;const q={};for(let i=cur.a;i<cur.b;i++){const s=su[Q[i]];q[s]=(q[s]||0)+w(Q[i])}
+  const l=Object.keys(q).map(Number).sort((a,b)=>b-a);return{l,v:pace(l.reduce((a,b)=>q[b]>q[a]?b:a))}};
+const step=d=>{const c=paceOf();if(!c)return;const v=ST[ST.indexOf(c.v)+d];if(!v)return;c.l.forEach(s=>setPace(s,v));save();draw()};
 const week=()=>S.log.filter(x=>x.k!=='v').map(x=>[x.d,x.a]);
 function draw(){
-  document.body.classList.toggle('fresh',!S.u);
+  document.body.classList.toggle('fresh',!S.u);costs();
   const now=new Date(),today=key(now),last=S.log[S.log.length-1],fin=S.pos>=T,ahead=!!last&&last.d>=today,isDone=ahead&&!more;
   const [ly,lm,ld]=ahead?last.d.split('-').map(Number):[];const start=ahead?new Date(ly,lm-1,ld+1):now;
   plan=sim(S.pos,S.far,start,week());cur=plan[0]||null;
   // اليوم
+  const ps=paceOf();$('pace').hidden=!ps;if(ps){$('p-v').textContent=pl(ps.v)+' في اليوم';$('p-s').textContent=(ps.l.length>1?'لسور هذا الورد: ':'لسورة ')+ps.l.map(name).join('، ');$('p-dn').disabled=ps.v<=ST[0];$('p-up').disabled=ps.v>=ST[ST.length-1]}
   $('done').hidden=isDone||fin;$('more').hidden=!isDone||fin;$('undo').hidden=!S.log.length;
   if(fin){$('date').textContent=long(now);$('main').textContent='أتممت حفظ القرآن';$('pages').textContent='بارك الله لك فيه. داوم على مراجعة جزء كل يوم.';$('tasks').innerHTML='';$('mus').innerHTML='';$('edge').innerHTML=''}
   else{const c=cur,s=segs(c.a,c.b),ns=segs(c.ns,S.pos);
@@ -247,6 +260,9 @@ function draw(){
   let h='';for(let s=S.m-1;s>1;s--){if(S.pos>=endOf[s]){h+=`<div><b>${name(s)}</b><span>تمت</span></div>`;continue}const x=plan.find(x=>x.k!=='v'&&x.b>=endOf[s]);if(x)h+=`<div><b>${name(s)}</b><span>${full(x.day)}</span></div>`}
   $('miles').innerHTML=h;
   // الإعدادات
+  const lo=S.pos<endOf[S.o]?S.o:2,act=document.activeElement&&document.activeElement.dataset.s;let ph='';
+  for(let s=S.m>114?114:S.m-1;s>=lo;s--)if(endOf[s]>S.pos)ph+=`<label>${name(s)}<select data-s="${s}"><option value="0">المعتاد (${pl(usual(s))})</option>${ST.filter(v=>v!==usual(s)).map(v=>`<option value="${v}" ${S.p[s]===v?'selected':''}>${pl(v)}</option>`).join('')}</select></label>`;
+  $('per').innerHTML=ph;$('perbox').hidden=!ph;if(act){const e=$('per').querySelector(`[data-s="${act}"]`);if(e)e.focus()}
   let m=S.m;while(m>2&&S.pos>=endOf[m-1])m--;
   $('s-m').value=m;$('s-o').value=S.o;$('s-r').value=S.r;$('s-n').value=S.n;$('s-v').value=S.v;
   const ms=[...new Set(plan.map(x=>mon(x.day)))];$('month').innerHTML='<option value="">انتقل إلى شهر</option>'+ms.map(x=>`<option>${x}</option>`).join('');
@@ -274,6 +290,8 @@ async function link(){const timer=setTimeout(()=>{$('done').disabled=false;say('
   }catch{clearTimeout(timer);cloud=null;open(true)}}
 // ---- الأحداث
 $('tasks').addEventListener('change',e=>{const d=key(cur.day),x=[...$('tasks').querySelectorAll('input:checked')].map(i=>i.id.slice(2));S.t={d,x};save()});
+$('p-up').onclick=()=>step(1);$('p-dn').onclick=()=>step(-1);
+$('per').addEventListener('change',e=>{setPace(+e.target.dataset.s,+e.target.value);save();draw()});
 $('done').onclick=()=>{const c=cur;if(!c)return;S.log.push({d:key(c.day),k:c.k,a:S.pos,b:c.k==='v'?S.pos:c.b,f:S.far});if(S.log.length>60)S.log.shift();S.days++;if(c.k!=='v')S.pos=c.b;S.far=c.f.cur;more=false;save();draw();scrollTo(0,0)};
 $('more').onclick=()=>{more=true;draw()};
 $('undo').onclick=()=>{if(more){more=false;draw();return}const x=S.log.pop();if(!x)return;S.pos=x.a;S.far=x.f;S.days--;save();draw()};
@@ -297,7 +315,7 @@ $('b-save').onclick=()=>{const a=document.createElement('a');a.href=URL.createOb
 $('b-load').onclick=()=>$('b-file').click();
 $('b-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());
   const ok=Array.isArray(x.log)&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=T&&x.m>=2&&x.m<=115&&x.o>=2&&x.o<=x.m&&x.r>0&&x.r<=4&&x.n>0&&x.n<=2;if(!ok)throw 0;
-  S={...base(),...x};if(!FAR[S.v])S.v=0;more=false;save();draw();$('b-msg').textContent='استُعيد تقدمك.'}catch{$('b-msg').textContent='هذا الملف ليس نسخة احتياطية صالحة، ولم يتغير شيء.'}$('g-msg').textContent=S.u?'':$('b-msg').textContent};
+  S={...base(),...x};if(!FAR[S.v])S.v=0;S.p=okPace(S.p);more=false;save();draw();$('b-msg').textContent='استُعيد تقدمك.'}catch{$('b-msg').textContent='هذا الملف ليس نسخة احتياطية صالحة، ولم يتغير شيء.'}$('g-msg').textContent=S.u?'':$('b-msg').textContent};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 let seen=key(new Date());addEventListener('visibilitychange',()=>{const k=key(new Date());if(!document.hidden&&k!==seen){seen=k;more=false;draw()}});
