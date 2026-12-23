@@ -122,6 +122,10 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #start .hero{text-align:center;padding-block:calc(44px + env(safe-area-inset-top,0px)) 78px}#start .hero img{width:104px;height:104px;border-radius:29px;box-shadow:0 0 0 1px #ffffff40,0 18px 36px -12px #000a}#start h1{font-size:29px;margin-top:16px}#start .hero p{color:#d9eeec;max-width:34ch}
 #start .card{max-width:540px;margin:-46px auto 28px;width:calc(100% - 32px);position:relative;box-shadow:var(--lift)}#g-go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;font-size:17px;min-height:52px}#g-msg:empty{display:none}
 
+/* المقارنة */
+.cmp{border:1px solid var(--line);border-radius:14px;padding:0 14px}.cmp summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;font-weight:700;font-size:15px;color:var(--teal)}.cmp summary::-webkit-details-marker{display:none}.cmp summary svg{margin-inline-start:auto;transition:transform .2s}.cmp[open] summary svg{transform:rotate(180deg)}
+.ct{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);font-size:14px;line-height:1.6}.ct>*{padding:8px 6px;border-top:1px solid var(--line)}.ct>:nth-child(-n+3){border:0}.ct b{color:var(--teal);font-size:15px}.ct i{font-style:normal;color:var(--soft);padding-inline-start:0}.cmp .hint{padding:10px 0 14px;border-top:1px solid var(--line);font-size:14px}
+
 /* الهدف والختمة */
 .nf{display:none!important}input[type=number]{font:inherit;color:inherit;width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 14px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}legend{font-weight:700;padding:0;margin-bottom:8px}.f fieldset label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 13px;cursor:pointer}
@@ -177,9 +181,16 @@ nav a span{position:relative}nav .due span::after{content:"";position:absolute;t
 <form id="g-form" class="card f">
 <fieldset id="g-goal"><legend>ما هدفك؟</legend>
 <label><input type="radio" name="goal" value="h" checked><span><b>أحفظ القرآن</b><small>حفظ جديد، مع استرجاع القديم ومراجعته</small></span></label>
-<label><input type="radio" name="goal" value="m"><span><b>حافظ، وأريد المراجعة</b><small>دورة مراجعة منتظمة على المصحف كله</small></span></label>
-<label><input type="radio" name="goal" value="t"><span><b>حافظ، وأريد التثبيت</b><small>إتقان مركّز كل يوم، مع مراجعة عامة</small></span></label>
+<label><input type="radio" name="goal" value="m"><span><b>حافظ، وأريد المراجعة</b><small>حفظي ثابت وأخطائي قليلة، وأريد المحافظة عليه</small></span></label>
+<label><input type="radio" name="goal" value="t"><span><b>حافظ، وأريد التثبيت</b><small>ختمت ثم نسيت كثيرًا، وأريد استعادة الإتقان</small></span></label>
 <label><input type="radio" name="goal" value="k"><span><b>ختمة قراءة فقط</b><small>بلا حفظ الآن، ويمكنك إضافته متى شئت</small></span></label></fieldset>
+<details class="cmp" data-g="mt"><summary>أيهما يناسبك: المراجعة أم التثبيت؟<svg class="i" aria-hidden="true"><use href="#i-d"/></svg></summary><div class="ct"><div></div><b>المراجعة</b><b>التثبيت</b>
+<i>لمن؟</i><span>حفظه ثابت وأخطاؤه قليلة</span><span>ختم ثم نسي كثيرًا</span>
+<i>الورد</i><span>مقدار كبير، مثل جزء كل يوم</span><span>صفحات قليلة، مثل 4 كل يوم</span>
+<i>الطريقة</i><span>تسميع غيبًا، ثم علاج التعثر</span><span>قراءة 3 مرات، ثم تسميع 3 مرات بلا خطأ</span>
+<i>معه</i><span>لا شيء</span><span>ما ثبّتّه حديثًا، ومراجعة عامة</span>
+<i>المدة</i><span>دورة تتكرر</span><span>مرة واحدة، ثم تنتقل إلى المراجعة</span></div>
+<p class="hint"><b>اختبر نفسك:</b> سمّع غيبًا 5 صفحات من مواضع متفرقة. إن أخطأت مرة أو مرتين في الصفحة فاختر المراجعة، وإن توقفت كثيرًا أو احتجت إلى المصحف فاختر التثبيت. هذا معيار تقريبي، وشيخك أدرى بحالك.</p></details>
 <label data-g="ht">من أين تبدأ؟<select id="g-d"><option value="up">من الناس صعودًا إلى البقرة</option><option value="down">من البقرة نزولًا إلى الناس</option></select></label>
 <label data-g="h" for="g-m">ما السور التي تتقنها الآن؟<small id="g-ms"></small><select id="g-m"></select></label>
 <label data-g="h" for="g-x">هل تتقن سورًا من الطرف الآخر أيضًا؟<small id="g-xs"></small><select id="g-x"></select></label>
@@ -224,12 +235,24 @@ nav a span{position:relative}nav .due span::after{content:"";position:absolute;t
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>الصفحة المنسية</h2><p class="hint">نحو 10 دقائق</p><ol><li>جرّب تسميعها غيبًا أولًا، لتعرف ما بقي منها.</li><li>اقرأها نظرًا 3 مرات، وركّز على مواضع التعثر.</li><li>سمّعها مرتين بلا خطأ. إن لم تستقم فعاملها كصفحة جديدة.</li></ol></section>
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>ما يحمي حفظك</h2><ul><li>مصحف واحد بطبعة واحدة لا تغيّرها.</li><li>شيخ أو زميل يسمّع لك مرتين في الأسبوع على الأقل.</li><li>وقت ثابت، وأفضله بعد الفجر.</li><li>دفتر للأخطاء والمتشابهات، تراجعه كل أسبوع.</li></ul></section>
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>إذا ضاق يومك</h2><ul><li>اترك الجديد ولا تترك المراجعة.</li><li>إن فاتك يوم فلا تضاعف الورد. لا تضغط زر الإتمام، وستنزاح المواعيد وحدها.</li><li>إن كثرت أخطاؤك في القريب، فأوقف الجديد 3 أيام وراجع فقط.</li></ul></section>
-<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-far"/></svg>الحافظ: مراجعة أم تثبيت؟</h2><ul><li>المراجعة لمن حفظه ثابت: دورة على المصحف كله بمقدار تختاره.</li><li>التثبيت لمن تفلّت حفظه: صفحات قليلة بإتقان كل يوم، مع مراجعة عامة حتى لا يضيع الباقي.</li><li>إذا أتممت التثبيت انتقلت الخطة وحدها إلى المراجعة.</li></ul></section>
+<section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-far"/></svg>الحافظ: مراجعة أم تثبيت؟</h2><details class="cmp" open><summary>قارن بينهما<svg class="i" aria-hidden="true"><use href="#i-d"/></svg></summary><div class="ct"><div></div><b>المراجعة</b><b>التثبيت</b>
+<i>لمن؟</i><span>حفظه ثابت وأخطاؤه قليلة</span><span>ختم ثم نسي كثيرًا</span>
+<i>الورد</i><span>مقدار كبير، مثل جزء كل يوم</span><span>صفحات قليلة، مثل 4 كل يوم</span>
+<i>الطريقة</i><span>تسميع غيبًا، ثم علاج التعثر</span><span>قراءة 3 مرات، ثم تسميع 3 مرات بلا خطأ</span>
+<i>معه</i><span>لا شيء</span><span>ما ثبّتّه حديثًا، ومراجعة عامة</span>
+<i>المدة</i><span>دورة تتكرر</span><span>مرة واحدة، ثم تنتقل إلى المراجعة</span></div>
+<p class="hint"><b>اختبر نفسك:</b> سمّع غيبًا 5 صفحات من مواضع متفرقة. إن أخطأت مرة أو مرتين في الصفحة فاختر المراجعة، وإن توقفت كثيرًا أو احتجت إلى المصحف فاختر التثبيت. هذا معيار تقريبي، وشيخك أدرى بحالك.</p></details></section>
 <section class="card"><h2><svg class="i" aria-hidden="true"><use href="#i-khatma"/></svg>الختمة</h2><ul><li>ورد التلاوة قراءة من المصحف، ولا يغني الحافظ عن التسميع غيبًا.</li><li>تقسيمه على الصلوات الخمس أيسر: الجزء 4 صفحات بعد كل صلاة.</li><li>«فمي بشوق» تحزيب للأسبوع، تبدأ أحزابه من: الفاتحة، والمائدة، ويونس، والإسراء، والشعراء، والصافات، وق.</li></ul></section></div></div>
 <div data-v="options" hidden><header class="hero"><div class="brand"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-set"/></svg></span><div><h1>الإعدادات</h1><p>عدّل الخطة على وقتك</p></div></div></header>
 <div class="page" id="opts">
 <section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>المظهر</h2><div id="theme" class="seg" role="group" aria-label="المظهر"><button data-t=""><svg class="i" aria-hidden="true"><use href="#i-auto"/></svg>تلقائي</button><button data-t="light"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>فاتح</button><button data-t="dark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>داكن</button></div></section>
-<section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>هدفك</h2><div class="f"><label>أستعمل التطبيق لأجل<small>لكل هدف موضعه المحفوظ، فلا يضيع تقدمك عند التبديل. والختمة قسم مستقل، يعمل مع أي هدف.</small><select id="s-goal"><option value="h">حفظ القرآن</option><option value="m">مراجعة الحافظ</option><option value="t">تثبيت الحافظ</option><option value="k">ختمة قراءة فقط</option></select></label><button id="redo">أعد الإعداد من البداية</button><button id="again" hidden>ابدأ دورة تثبيت جديدة</button></div></section>
+<section class="card wide"><h2><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>هدفك</h2><div class="f"><label>أستعمل التطبيق لأجل<small>لكل هدف موضعه المحفوظ، فلا يضيع تقدمك عند التبديل. والختمة قسم مستقل، يعمل مع أي هدف.</small><select id="s-goal"><option value="h">حفظ القرآن</option><option value="m">مراجعة الحافظ</option><option value="t">تثبيت الحافظ</option><option value="k">ختمة قراءة فقط</option></select></label><p id="s-why" class="hint"></p><details class="cmp" ><summary>ما الفرق بين المراجعة والتثبيت؟<svg class="i" aria-hidden="true"><use href="#i-d"/></svg></summary><div class="ct"><div></div><b>المراجعة</b><b>التثبيت</b>
+<i>لمن؟</i><span>حفظه ثابت وأخطاؤه قليلة</span><span>ختم ثم نسي كثيرًا</span>
+<i>الورد</i><span>مقدار كبير، مثل جزء كل يوم</span><span>صفحات قليلة، مثل 4 كل يوم</span>
+<i>الطريقة</i><span>تسميع غيبًا، ثم علاج التعثر</span><span>قراءة 3 مرات، ثم تسميع 3 مرات بلا خطأ</span>
+<i>معه</i><span>لا شيء</span><span>ما ثبّتّه حديثًا، ومراجعة عامة</span>
+<i>المدة</i><span>دورة تتكرر</span><span>مرة واحدة، ثم تنتقل إلى المراجعة</span></div>
+<p class="hint"><b>اختبر نفسك:</b> سمّع غيبًا 5 صفحات من مواضع متفرقة. إن أخطأت مرة أو مرتين في الصفحة فاختر المراجعة، وإن توقفت كثيرًا أو احتجت إلى المصحف فاختر التثبيت. هذا معيار تقريبي، وشيخك أدرى بحالك.</p></details><button id="redo">أعد الإعداد من البداية</button><button id="again" hidden>ابدأ دورة تثبيت جديدة</button></div></section>
 <section class="card" data-for="m"><h2><svg class="i" aria-hidden="true"><use href="#i-far"/></svg>دورة المراجعة</h2><div class="f"><label>أراجع المصحف كله كل<select id="z-d"></select></label><label>أقسم الورد<select id="z-p"></select></label><label>آخر صفحة راجعتها في هذه الدورة<input id="z-g" type="number" inputmode="numeric" min="0" max="603"></label></div></section>
 <section class="card" data-for="ht"><h2><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>محفوظك</h2><div class="f"><div><b>اتجاه السور</b><p class="hint">تغييره يرتب ما بقي فقط، ولا يمس ما أتممته.</p><div class="seg" id="s-d" role="group" aria-label="اتجاه السور"><button data-d="up">من الناس صعودًا</button><button data-d="down">من البقرة نزولًا</button></div></div>
 <label><span id="l-m"></span><small>تغييرها ينقل موضعك في الخطة إليها.</small><select id="s-m"></select></label>
@@ -486,7 +509,7 @@ function draw(){
   $('per').innerHTML=ph;$('perbox').hidden=!ph;if(act){const e=$('per').querySelector(`[data-s="${act}"]`);if(e)e.focus()}
   let m=115;for(const s of ORD){if(endOf[s]>S.pos)break;m=s}
   $('s-m').innerHTML=$('s-o').innerHTML=optsOf(ORD);$('l-m').textContent=G==='t'?'ثبّتُّ حتى سورة':S.dir==='down'?'أتقنتُ من البقرة إلى سورة':'أتقنتُ من الناس إلى سورة';if(S.pre.length&&G!=='t')$('l-m').textContent='آخر سورة أتقنتها';$('l-r').textContent=G==='t'?'التثبيت':'الاسترجاع';
-  document.querySelectorAll('#s-d button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dir));$('s-goal').value=S.goal;$('again').hidden=!(S.goal==='t'&&S.pos>=T);
+  document.querySelectorAll('#s-d button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dir));$('s-goal').value=S.goal;$('s-why').textContent={h:'حفظ جديد، ومعه استرجاع ما نسيته ومراجعة القريب والبعيد.',m:'لمن حفظه ثابت: تسمّع المصحف كله في دورة تتكرر.',t:'لمن ختم ثم نسي: صفحات قليلة بإتقان، ومعها مراجعة عامة.',k:'قراءة من المصحف بلا حفظ.'}[S.goal];$('again').hidden=!(S.goal==='t'&&S.pos>=T);
   $('z-d').value=S.z.d;$('z-p').value=S.z.p;$('z-g').value=S.z.a%N?PE.findIndex(e=>e>=S.z.a%N)+1:0;$('wd').classList.toggle('two',G==='m');
   $('s-m').value=m;$('s-o').value=S.o;$('s-r').value=S.r;$('s-n').value=S.n;$('s-v').value=S.v;$('s-c').options[0].textContent=`تلقائي (${S.c?'حسب مقدار حفظك':'الآن '+nP(nearOf(S.pos))})`;$('s-c').value=S.c;
   const ms=[...new Set(plan.map(x=>mon(x.day)))];$('month').innerHTML='<option value="">انتقل إلى شهر</option>'+ms.map(x=>`<option>${x}</option>`).join('');
