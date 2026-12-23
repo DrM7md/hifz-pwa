@@ -15,7 +15,7 @@
    "url": "./#today",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "tulip-192.png",
      "sizes": "192x192"
     }
    ]
@@ -25,7 +25,7 @@
    "url": "./#days",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "tulip-192.png",
      "sizes": "192x192"
     }
    ]
@@ -35,7 +35,7 @@
    "url": "./#progress",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "tulip-192.png",
      "sizes": "192x192"
     }
    ]
@@ -43,23 +43,23 @@
  ],
  "icons": [
   {
-   "src": "icon-192.png",
+   "src": "tulip-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "tulip-512.png",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "icon-mask.png",
+   "src": "tulip-mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "icon-mono.png",
+   "src": "tulip-mono.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "monochrome"

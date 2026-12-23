@@ -4,7 +4,7 @@
 <title>خطة حفظ القرآن</title>
 <meta name="description" content="خطة يومية لحفظ القرآن ومراجعته.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icon-apple.png">
+<link rel="icon" href="tulip.svg" type="image/svg+xml"><link rel="icon" href="tulip-192.png" sizes="192x192"><link rel="apple-touch-icon" href="tulip-apple.png">
 <meta name="theme-color" content="#0a5a60">
 <script>try{const t=localStorage.getItem('hifz-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <style>
@@ -154,7 +154,7 @@ nav a span{display:grid;place-items:center;width:52px;height:30px;border-radius:
 <symbol id="i-rest" viewBox="0 0 24 24"><path d="M4.500 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.500 11.500h1.500a2.500 2.500 0 0 1 0 5h-1.800M8 3.500c-1 1.200 1 2 0 3.200M12.500 3.500c-1 1.200 1 2 0 3.200"/></symbol>
 </defs></svg>
 <main>
-<section id="start"><div class="hero"><img src="logo.svg" alt=""><h1>خطة حفظ القرآن</h1><p>أدخل بياناتك لنرتب لك وردًا يوميًا. يمكنك تعديلها لاحقًا من الإعدادات.</p></div>
+<section id="start"><div class="hero"><img src="tulip.svg" alt=""><h1>خطة حفظ القرآن</h1><p>أدخل بياناتك لنرتب لك وردًا يوميًا. يمكنك تعديلها لاحقًا من الإعدادات.</p></div>
 <form id="g-form" class="card f">
 <label for="g-m">ما السور التي تتقنها الآن؟<small>من سورة الناس إلى السورة التي تختارها. إن كنت تبدأ من الصفر فاتركها كما هي.</small><select id="g-m"></select></label>
 <label for="g-o">هل حفظت بعدها سورًا ونسيتها؟<small>اختر آخر سورة وصلت إليها، لتسترجعها قبل الحفظ الجديد.</small><select id="g-o"></select></label>
@@ -163,7 +163,7 @@ nav a span{display:grid;place-items:center;width:52px;height:30px;border-radius:
 <label>أيام الحفظ<small>يمكنك ضبط كل يوم على حدة من الإعدادات.</small><select id="g-w"></select></label>
 <button id="g-go">ابدأ الخطة</button><button type="button" id="g-load"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>لدي نسخة احتياطية</button><span id="g-msg" class="hint" role="status"></span>
 </form></section>
-<div data-v="today"><header class="hero" id="top"><div class="brand"><img src="logo.svg" alt=""><div><h1>خطة حفظ القرآن</h1><p id="sum"></p></div></div><div id="tot"><i></i></div><div id="strip" aria-label="متابعة هذا الأسبوع"></div></header>
+<div data-v="today"><header class="hero" id="top"><div class="brand"><img src="tulip.svg" alt=""><div><h1>خطة حفظ القرآن</h1><p id="sum"></p></div></div><div id="tot"><i></i></div><div id="strip" aria-label="متابعة هذا الأسبوع"></div></header>
 <div class="page" id="today"><section class="card"><div id="date"></div><h2 id="main" style="display:block"></h2><div id="pages" class="chips"></div><div id="edge"></div>
 <div id="pace" role="group" aria-label="مقدار الورد" hidden><button id="p-dn" aria-label="أنقص المقدار"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><span aria-live="polite"><b id="p-v"></b><small id="p-s"></small></span><button id="p-up" aria-label="زد المقدار"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div><div id="mus"></div></section>
 <section class="card" id="todo"><ul id="tasks"></ul></section>
@@ -413,7 +413,10 @@ $('b-load').onclick=()=>$('b-file').click();
 $('b-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());
   const ok=Array.isArray(x.log)&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<=T&&x.m>=2&&x.m<=115&&x.o>=2&&x.o<=x.m&&ST.includes(x.r)&&ST.includes(x.n);if(!ok)throw 0;
   S={...base(),...x};if(!FAR[S.v])S.v=0;if(!NEAR[S.c])S.c=0;S.p=okPace(S.p);S.x=okDay(S.x);S.w=(Array.isArray(S.w)?S.w:[]).filter(x=>x&&typeof x.d==='string'&&typeof x.w==='string'&&okWeek(x.w)).map(x=>({d:x.d,w:x.w}));if(typeof S.go!=='string')S.go='';more=false;save();draw();$('b-msg').textContent='استُعيد تقدمك.'}catch{$('b-msg').textContent='هذا الملف ليس نسخة احتياطية صالحة، ولم يتغير شيء.'}$('g-msg').textContent=S.u?'':$('b-msg').textContent};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let once=false;
+  // نسخة جديدة وصلت: أعد التحميل لتظهر فورًا، إلا أثناء ملء شاشة البداية
+  sw.addEventListener('controllerchange',()=>{if(had&&!once&&S.u){once=true;location.reload()}});
+  sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 let seen=key(new Date());addEventListener('visibilitychange',()=>{const k=key(new Date());if(!document.hidden&&k!==seen){seen=k;more=false;draw()}});
 addEventListener('claude:export',e=>e.detail.setRows('#week',plan.map(x=>{const r=row(x);return{'التاريخ':full(x.day),'اليوم':r.d,'الورد':r.m,...(E&&r.s.length?{'من أول الآية':head(ends(r.s)[0]),'إلى آخر الآية':tail(ends(r.s)[1])}:{}),'النوع والصفحات':r.k,'مراجعة البعيد':r.f}})));
